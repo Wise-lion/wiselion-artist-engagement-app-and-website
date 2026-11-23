@@ -187,3 +187,20 @@ h1, h2, h3 { font-family: var(--display); color: #fff; margin: 0; }
   border: none; cursor: pointer; border-radius: 10px; width: 40px; color: #1a1206;
   background: linear-gradient(180deg,#f8e39c,#e7c463); font-size: 15px;
 }
+
+/* Hero background film. Overrides the still's breathe animation (the video has
+   its own motion) and sits a touch brighter so the lion reads behind the text. */
+.hero-video {
+  animation: none;
+  opacity: 0.62;
+  object-position: center 42%;
+}
+@media (max-width: 640px) { .hero-video { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+
+/* Text scrim: keeps the wordmark/tagline legible over the hero film without
+   dulling the lion at the edges. Sits under the text (z-index 2), over video. */
+.hero-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(54% 42% at 50% 44%, rgba(6,5,10,.72), rgba(6,5,10,.35) 55%, transparent 78%);
+}

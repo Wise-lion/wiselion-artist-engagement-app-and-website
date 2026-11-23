@@ -26,6 +26,12 @@ const songToCard = (m: LiveMedia, i: number) => ({
 // Hero background image. Drop the golden cyber-lion at public/hero-lion.png and
 // it blends in automatically (with the neon veil/vignette on top).
 const HERO_IMG = '/lion-mask.png';
+// Hero background video. Drop an .mp4 at website/public/hero.mp4 and it plays
+// automatically; if the file is missing or fails, we fall back to HERO_IMG so
+// the hero never breaks. Add /hero.webm too for smaller/faster delivery.
+const HERO_VIDEO = '/hero.mp4';
+const HERO_VIDEO_WEBM = '/hero.webm';
+const HERO_POSTER = '/hero-poster.jpg';
 
 function Nav() {
   const links = ['music', 'tours', 'merch', 'reel', 'mission', 'pride'];
@@ -65,15 +71,47 @@ const EMBERS = Array.from({ length: 16 }, () => ({
   animationDelay: `${(Math.random() * 2.4).toFixed(2)}s`,
 })) as any[];
 
+// Hero background film. Falls back to the still if the video errors, and
+// respects prefers-reduced-motion by showing the still instead of looping video.
+function HeroMedia() {
+  const [failed, setFailed] = useState(false);
+  const reduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  if (failed || reduced) {
+    return <img className="hero-media" src={HERO_IMG} alt="" aria-hidden="true" />;
+  }
+  return (
+    <video
+      className="hero-media hero-video"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      poster={HERO_POSTER}
+      aria-hidden="true"
+      onError={() => setFailed(true)}
+    >
+      <source src={HERO_VIDEO_WEBM} type="video/webm" />
+      <source src={HERO_VIDEO} type="video/mp4" />
+    </video>
+  );
+}
+
 function Hero() {
   return (
     <header id="top" className="hero hud">
       <span className="c-bl" /><span className="c-br" />
-      {/* Breathing lion mask + amber eye-glow (CSS-animated, no video needed). */}
-      <img className="hero-media" src={HERO_IMG} alt="" />
+      {/* Looping hero film: Wiselion with the lion behind him. Muted + playsInline
+          so mobile browsers allow autoplay; poster covers the load; if the video
+          can't play we fall back to the lion-mask still. */}
+      <HeroMedia />
       <div className="eye-glow" />
       <div className="hero-vignette" />
       <div className="hero-veil" />
+      <div className="hero-scrim" />
       <div className="scanlines" />
       <div style={{ position: 'relative', zIndex: 2 }}>
         <div className="flame-wrap">

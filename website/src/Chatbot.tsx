@@ -10,11 +10,11 @@ type Msg = { from: 'bard' | 'you'; text: string; actions?: Action[] };
 
 const GREETING: Msg = {
   from: 'bard',
-  text: "I am the Bard of Wiselion. 👑 Ask, and the Pride shall answer. What calls to you?",
+  text: "I am the Bard of Wiselion. 👑 Ask, and the Tribe shall answer. What calls to you?",
   actions: [
     { label: '🛍️ The Drop', ask: 'merch' },
     { label: '🎵 Music', ask: 'music' },
-    { label: '👑 Join the Pride', ask: 'membership' },
+    { label: '👑 Join the Tribe', ask: 'membership' },
     { label: '🦁 The Mission', ask: 'mission' },
   ],
 };
@@ -45,12 +45,12 @@ function answer(raw: string): Msg {
       ],
     };
 
-  if (has('member', 'pride', 'join', 'subscribe', 'tier', 'passport', 'throne', 'perk', 'vip'))
+  if (has('member', 'tribe', 'pride', 'join', 'subscribe', 'tier', 'passport', 'throne', 'perk', 'vip'))
     return {
       from: 'bard',
-      text: "Join the Pride: CUB is free, KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives), THRONE ROOM is $15/mo (backstage streams, first-dibs merch, credits).",
+      text: "Join the Tribe: CUB is free, KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives), THRONE ROOM is $15/mo (backstage streams, first-dibs merch, credits).",
       actions: [
-        { label: 'See the tiers', go: 'pride' },
+        { label: 'See the tiers', go: 'tribe' },
       ],
     };
 
@@ -106,7 +106,7 @@ function answer(raw: string): Msg {
     actions: [
       { label: '🛍️ The Drop', ask: 'merch' },
       { label: '🎵 Music', ask: 'music' },
-      { label: '👑 Join the Pride', ask: 'membership' },
+      { label: '👑 Join the Tribe', ask: 'membership' },
       { label: '📫 Contact', ask: 'contact' },
     ],
   };
@@ -183,7 +183,7 @@ export default function Chatbot() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about drops, music, the Pride…"
+              placeholder="Ask about drops, music, the Tribe…"
               aria-label="Message the Bard"
             />
             <button type="submit" aria-label="Send">➤</button>

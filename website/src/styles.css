@@ -102,7 +102,7 @@ h1, h2, h3 { font-family: var(--display); color: #fff; margin: 0; }
 }
 @keyframes eyePulse { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
 
-.hero-vignette { position: absolute; inset: 0; background: radial-gradient(62% 72% at 50% 35%, transparent 42%, #0a0a0a 100%); }
+.hero-vignette { position: absolute; inset: 0; background: radial-gradient(74% 84% at 50% 38%, transparent 56%, #0a0a0a 100%); }
 .hero-veil { position: absolute; inset: 0; background: radial-gradient(70% 80% at 50% 30%, #b500ff22, transparent 70%); }
 .scanlines { position: absolute; inset: 0; pointer-events: none; opacity: .12;
   background: repeating-linear-gradient(0deg, #00d9ff 0, #00d9ff 1px, transparent 1px, transparent 4px); }
@@ -192,10 +192,10 @@ h1, h2, h3 { font-family: var(--display); color: #fff; margin: 0; }
    its own motion) and sits a touch brighter so the lion reads behind the text. */
 .hero-video {
   animation: none;
-  opacity: 0.62;
-  object-position: center 42%;
+  opacity: 1;
+  object-position: center 38%;
 }
-@media (max-width: 640px) { .hero-video { opacity: 0.5; } }
+@media (max-width: 640px) { .hero-video { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 
 /* Text scrim: keeps the wordmark/tagline legible over the hero film without
@@ -203,4 +203,51 @@ h1, h2, h3 { font-family: var(--display); color: #fff; margin: 0; }
 .hero-scrim {
   position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(54% 42% at 50% 44%, rgba(6,5,10,.72), rgba(6,5,10,.35) 55%, transparent 78%);
+}
+
+/* ── Hero CTAs: top-right corner, clear of his face ───────────────────── */
+.hero-cta {
+  position: absolute; top: 22px; right: 22px; z-index: 3;
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+}
+.hero-cta .btn { backdrop-filter: blur(3px); }
+@media (max-width: 760px) {
+  .hero-cta { top: auto; bottom: 92px; right: 50%; transform: translateX(50%); justify-content: center; }
+}
+
+/* ── Hero ticker: name + billing scrolling along the bottom edge ──────── */
+.hero-ticker {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  overflow: hidden; padding: 14px 0;
+  background: linear-gradient(to top, rgba(6,5,10,.92), rgba(6,5,10,.55) 60%, transparent);
+  border-top: 1px solid rgba(255,196,0,.22);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.hero-ticker-track { display: flex; width: max-content; animation: tickerScroll 26s linear infinite; }
+.hero-ticker-run { display: flex; flex: 0 0 auto; }
+.hero-ticker-item { display: inline-flex; align-items: center; }
+.hero-ticker-item b {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(20px, 3.4vw, 38px); letter-spacing: .14em;
+  color: #ffd05a; text-shadow: 0 0 18px rgba(255,180,0,.45);
+  padding: 0 .55em; white-space: nowrap;
+}
+.hero-ticker-item i {
+  font-style: normal; font-size: .5em; color: var(--neon-pink);
+  opacity: .9; transform: translateY(-.1em);
+}
+@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-ticker:hover .hero-ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero-ticker-track { animation: none; } }
+
+/* Mobile hero: frame his face higher so the lower band is dark, then sit the
+   CTAs on that dark band above the ticker instead of across his chin. */
+@media (max-width: 760px) {
+  .hero-video, .hero-media { object-position: center 30%; }
+  /* No CTAs over the film on phones: the nav carries them at the top, the
+     ticker runs along the bottom, and Latest Release sits directly below.
+     Keeping them here as well just crowds his face. */
+  .hero-cta { display: none; }
+  .hero-ticker { padding: 10px 0; }
 }

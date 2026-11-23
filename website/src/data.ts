@@ -66,7 +66,7 @@ export const IMPACT = [
 ];
 
 export const TIERS = [
-  { name: 'CUB', price: '$0', sub: 'Free', perks: ['Join the Pride community', 'Show announcements', 'Public drops'] },
+  { name: 'CUB', price: '$0', sub: 'Free', perks: ['Join the Tribe community', 'Show announcements', 'Public drops'] },
   { name: 'KINGDOM PASSPORT', price: '$5', sub: 'per month', perks: ['Everything in Cub', 'Early ticket access', 'City stamps & rewards', 'Exclusive content'], featured: true },
   { name: 'THRONE ROOM', price: '$15', sub: 'per month', perks: ['Everything in Passport', 'Backstage streams', 'Limited merch first dibs', 'Name in the credits'] },
 ];

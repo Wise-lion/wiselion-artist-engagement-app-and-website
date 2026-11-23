@@ -1,5 +1,5 @@
 // Wiselion — Claude-native cyberpunk artist site (single-page, Manus-free).
-// Sections: Hero · Music · Tours · Merch · Mission · Join the Pride.
+// Sections: Hero · Music · Tours · Merch · Mission · Join the Tribe.
 import { useEffect, useState } from 'react';
 import { MUSIC, STREAM_LINKS, TOURS, MERCH, PILLARS, IMPACT, TIERS, SHOP_URL, orderMailto, INSTAGRAM_URL, INSTAGRAM_HANDLE, TIKTOK_URL, TIKTOK_HANDLE } from './data';
 import { getLiveProducts, getLiveSongs, LiveProduct, LiveMedia } from './liveData';
@@ -33,8 +33,11 @@ const HERO_VIDEO = '/hero.mp4';
 const HERO_VIDEO_WEBM = '/hero.webm';
 const HERO_POSTER = '/hero-poster.jpg';
 
+// Scrolls along the bottom of the hero film.
+const TICKER = ['WISELION', 'MUSICIAN', 'LION ACTIVIST', 'KING'];
+
 function Nav() {
-  const links = ['music', 'tours', 'merch', 'reel', 'mission', 'pride'];
+  const links = ['music', 'tours', 'merch', 'reel', 'mission', 'tribe'];
   return (
     <nav className="nav">
       <a href="#top" style={{ fontFamily: 'var(--display)', fontWeight: 900, fontSize: 20, color: 'var(--neon-pink)', letterSpacing: 2 }} className="glow-pink">
@@ -42,7 +45,7 @@ function Nav() {
       </a>
       <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
         {links.map((l) => (
-          <a key={l} href={`#${l}`}>{l === 'pride' ? 'JOIN THE PRIDE' : l.toUpperCase()}</a>
+          <a key={l} href={`#${l}`}>{l === 'tribe' ? 'JOIN THE TRIBE' : l.toUpperCase()}</a>
         ))}
         <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" title={`@${INSTAGRAM_HANDLE}`}
            style={{ color: 'var(--neon-gold)', display: 'inline-flex', alignItems: 'center' }}>
@@ -108,24 +111,27 @@ function Hero() {
           so mobile browsers allow autoplay; poster covers the load; if the video
           can't play we fall back to the lion-mask still. */}
       <HeroMedia />
-      <div className="eye-glow" />
       <div className="hero-vignette" />
-      <div className="hero-veil" />
-      <div className="hero-scrim" />
-      <div className="scanlines" />
-      <div style={{ position: 'relative', zIndex: 2 }}>
-        <div className="flame-wrap">
-          <h1>WISELION</h1>
-          {EMBERS.map((e, i) => (
-            <span key={i} className="ember" style={e} />
+
+      {/* CTAs tucked into the top-right corner so the film stays clear. */}
+      <div className="hero-cta">
+        <a className="btn btn-pink" href="#music">▶ STREAM NOW</a>
+        <a className="btn btn-cyan" href="#tribe">JOIN THE TRIBE</a>
+      </div>
+
+      {/* Name + billing scroll along the bottom edge instead of sitting on his
+          face. Duplicated once so the marquee loops with no visible seam. */}
+      <div className="hero-ticker" aria-label="WISELION — Musician, Lion Activist, King">
+        <div className="hero-ticker-track">
+          {[0, 1].map((n) => (
+            <span className="hero-ticker-run" key={n} aria-hidden={n === 1}>
+              {TICKER.map((t, i) => (
+                <span className="hero-ticker-item" key={i}>
+                  <b>{t}</b><i>◆</i>
+                </span>
+              ))}
+            </span>
           ))}
-        </div>
-        <div className="tagline" style={{ fontFamily: 'var(--mono)', letterSpacing: 6, color: 'var(--neon-pink)', marginTop: 8 }}>
-          MUSICIAN · LION ACTIVIST · KING
-        </div>
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', marginTop: 28, flexWrap: 'wrap' }}>
-          <a className="btn btn-pink" href="#music">▶ STREAM NOW</a>
-          <a className="btn btn-cyan" href="#pride">JOIN THE PRIDE</a>
         </div>
       </div>
     </header>
@@ -261,7 +267,7 @@ function Reel() {
           </p>
           <div style={{ display: 'flex', gap: 12, marginTop: 20, flexWrap: 'wrap' }}>
             <a className="btn btn-gold" href="#merch">SHOP THE DROP</a>
-            <a className="btn btn-cyan" href="#pride">JOIN THE PRIDE</a>
+            <a className="btn btn-cyan" href="#tribe">JOIN THE TRIBE</a>
           </div>
         </div>
       </div>
@@ -302,12 +308,12 @@ function Mission() {
   );
 }
 
-function Pride() {
+function Tribe() {
   return (
-    <section id="pride" className="section">
+    <section id="tribe" className="section">
       <div className="wrap">
         <div className="eyebrow">// MEMBERSHIP</div>
-        <h2 style={{ fontSize: 32, marginBottom: 24 }}>Join the Pride</h2>
+        <h2 style={{ fontSize: 32, marginBottom: 24 }}>Join the Tribe</h2>
         <div className="grid grid-3">
           {TIERS.map((t) => (
             <div key={t.name} className={`card ${t.featured ? 'gold' : ''}`} style={t.featured ? { borderWidth: 2, boxShadow: '0 0 30px #ffd60a33' } : undefined}>
@@ -341,7 +347,7 @@ export default function App() {
       <Merch />
       <Reel />
       <Mission />
-      <Pride />
+      <Tribe />
       <footer style={{ borderTop: '1px solid #00d9ff44', padding: '20px 22px', fontSize: 10, color: '#00d9ff77', letterSpacing: 2, display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
         <span>© WISELION · A TRIBE OF KINGS LINE · built Claude-native</span>
         <span style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>

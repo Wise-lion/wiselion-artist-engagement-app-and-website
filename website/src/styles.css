@@ -13,6 +13,34 @@
   --mono: 'Space Mono', monospace;
 }
 
+/* ── W1 · Movement design system ──────────────────────────────────────────
+   Additive only: a second :root block, so no declaration above is touched.
+   Nothing consumes these tokens yet, so the site renders identically. The
+   legacy --neon-* palette stays in place while pages migrate one at a time.
+   Type tokens are named --brand-* because --display is already Orbitron's. */
+:root {
+  --ink:    #0A0A0B;   /* page ground */
+  --char:   #141417;   /* cards, panels */
+  --char-2: #1D1D21;   /* raised surface */
+  --line:   #2A2A30;   /* hairline */
+  --paper:  #EDE7DD;   /* body text */
+  --mute:   #8C867C;   /* secondary text */
+  --bronze: #B08D57;   /* accent — used sparingly */
+  --amber:  #D2A05A;   /* single highlight */
+  --brand-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --brand-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Works layer — the futuristic Wiselion identity, scoped.
+   Only inside a .works container do these three tokens change. Nothing
+   outside one can reach them, which is what keeps cyan out of the site's
+   furniture: navigation, buttons and checkout live outside the scope. */
+.works {
+  --bronze: #39C6D6;
+  --amber:  #6FE3EF;
+  --char:   #0D1619;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {

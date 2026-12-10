@@ -1,7 +1,7 @@
 // Wiselion — Claude-native cyberpunk artist site (single-page, Manus-free).
 // Sections: Hero · Music · Tours · Merch · Mission · Join the Tribe.
 import { useEffect, useState } from 'react';
-import { MUSIC, STREAM_LINKS, TOURS, MERCH, PILLARS, IMPACT, TIERS, SHOP_URL, orderMailto, INSTAGRAM_URL, INSTAGRAM_HANDLE, TIKTOK_URL, TIKTOK_HANDLE } from './data';
+import { MUSIC, STREAM_LINKS, TOURS, MERCH, IMPACT, TIERS, SHOP_URL, orderMailto, bookingMailto, joinFreeMailto, INSTAGRAM_URL, INSTAGRAM_HANDLE, TIKTOK_URL, TIKTOK_HANDLE } from './data';
 import { getLiveProducts, getLiveSongs, LiveProduct, LiveMedia } from './liveData';
 import DropReel from './DropReel';
 import AudioPlayer from './AudioPlayer';
@@ -177,11 +177,24 @@ function Music() {
             </div>
           ))}
         </div>
+        {/* Phase 1.1 — the previous buttons linked to Spotify's and Apple's
+            HOMEPAGES, not to Wiselion artist pages, so they implied a presence
+            the links did not prove. They are suppressed until real artist-page
+            URLs exist (see STREAM_LINKS_UNVERIFIED_ARCHIVE in data.ts). No
+            destination has been invented. */}
         <div style={{ marginTop: 24, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: 'var(--display)', color: '#fff' }}>Stream everywhere:</span>
-          {STREAM_LINKS.map((s) => (
-            <a key={s.label} className="btn btn-cyan" href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
-          ))}
+          {STREAM_LINKS.length > 0 ? (
+            <>
+              <span style={{ fontFamily: 'var(--display)', color: '#fff' }}>Stream everywhere:</span>
+              {STREAM_LINKS.map((s) => (
+                <a key={s.label} className="btn btn-cyan" href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+              ))}
+            </>
+          ) : (
+            <span style={{ fontSize: 13, color: '#00d9ff99' }}>
+              Streaming links are not published yet — the tracks above play here on the site.
+            </span>
+          )}
         </div>
       </div>
     </section>
@@ -195,6 +208,20 @@ function Tours() {
       <div className="wrap">
         <div className="eyebrow">// TOURS</div>
         <h2 style={{ fontSize: 32, marginBottom: 24 }}>The Roar Tour</h2>
+        {/* Phase 1.1 — the four dates previously shown here were placeholder
+            content rendered with live-looking ticket badges, including SOLD OUT
+            on a show that does not exist. They are suppressed (see
+            TOURS_UNVERIFIED_ARCHIVE in data.ts) and no dates were invented. The
+            badge rendering below is kept intact for real dates. */}
+        {TOURS.length === 0 && (
+          <div className="card" style={{ marginBottom: 12 }}>
+            <div style={{ color: '#fff', fontFamily: 'var(--display)' }}>NO DATES ANNOUNCED YET</div>
+            <div style={{ fontSize: 13, color: '#00d9ff99', marginTop: 6 }}>
+              There are no confirmed shows on the calendar right now. Follow the socials below for the
+              announcement, or get in touch about booking a show.
+            </div>
+          </div>
+        )}
         {TOURS.map((t) => (
           <div key={t.city} className="card" style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 12 }}>
             <div style={{ fontFamily: 'var(--display)', color: 'var(--neon-cyan)', fontSize: 20, minWidth: 88 }}>{t.date}</div>
@@ -205,7 +232,11 @@ function Tours() {
             <span className="btn" style={{ background: 'transparent', color: color(t.status), border: `1px solid ${color(t.status)}` }}>{t.status}</span>
           </div>
         ))}
-        <a className="btn btn-cyan" href="#" style={{ marginTop: 8 }}>BOOK A CAMPUS SHOW</a>
+        {/* Phase 1.1 — this was href="#", which scrolled to the top and did
+            nothing. It now opens a pre-filled enquiry to the owner-operated
+            address already used for merch orders. No booking service, agency or
+            form backend has been invented. */}
+        <a className="btn btn-cyan" href={bookingMailto()} style={{ marginTop: 8 }}>ENQUIRE ABOUT BOOKING</a>
       </div>
     </section>
   );
@@ -281,27 +312,38 @@ function Mission() {
       <div className="wrap">
         <div className="eyebrow">// MISSION</div>
         <h2 style={{ fontSize: 32 }}>The Roar Kingdom Story</h2>
+        {/* Phase 1.1 — this block previously stated that Wiselion "partners
+            with Big Life Foundation" and that "every show, drop, and membership
+            protects wild lions", showed four pillars describing that funding as
+            already happening, displayed three unsourced counters (37 RANGERS /
+            12,400 ACRES / $84K RAISED) and linked biglife.org/donate.
+            No such arrangement has been verified, so all of it is suppressed —
+            see PILLARS_UNVERIFIED_ARCHIVE and IMPACT_UNVERIFIED_ARCHIVE in
+            data.ts. Nothing was invented to replace it. The block now points at
+            /mission, which IS fully sourced and label-audited. */}
         <p style={{ color: '#00d9ffcc', maxWidth: 620 }}>
-          Wiselion partners with <span style={{ color: 'var(--neon-gold)' }}>Big Life Foundation</span> — every show, drop, and membership protects wild lions.
+          Wiselion stands for three commitments — the lions, an end to modern slavery, and historical
+          memory. Every factual claim behind them is published with its source and a label saying what
+          kind of claim it is.
         </p>
         <div className="grid grid-2" style={{ marginTop: 20 }}>
           <div className="card purple">
-            {PILLARS.map((p) => (
-              <div key={p} style={{ display: 'flex', gap: 10, marginBottom: 10 }}>
-                <span style={{ color: 'var(--neon-purple)' }}>◆</span>
-                <span style={{ color: '#fff', fontSize: 14 }}>{p}</span>
-              </div>
-            ))}
+            <div style={{ color: '#fff', fontSize: 14, marginBottom: 12 }}>
+              The mission page states each commitment in full, cites every figure at its original
+              source, and says plainly where a number cannot be confirmed.
+            </div>
+            <a className="btn btn-cyan" href="/mission">READ THE MISSION</a>
           </div>
-          <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', alignContent: 'start' }}>
-            {IMPACT.map((s) => (
-              <div key={s.label} className="card" style={{ textAlign: 'center' }}>
-                <div style={{ fontFamily: 'var(--display)', fontSize: 28, color: 'var(--neon-cyan)' }} className="glow-cyan">{s.value}</div>
-                <div style={{ fontSize: 10, color: '#00d9ff99', letterSpacing: 1 }}>{s.label}</div>
-              </div>
-            ))}
-            <a className="btn btn-pink" href="https://biglife.org/donate" target="_blank" rel="noreferrer" style={{ gridColumn: '1 / -1', justifyContent: 'center' }}>MAKE A DIRECT IMPACT</a>
-          </div>
+          {IMPACT.length > 0 && (
+            <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', alignContent: 'start' }}>
+              {IMPACT.map((s) => (
+                <div key={s.label} className="card" style={{ textAlign: 'center' }}>
+                  <div style={{ fontFamily: 'var(--display)', fontSize: 28, color: 'var(--neon-cyan)' }} className="glow-cyan">{s.value}</div>
+                  <div style={{ fontSize: 10, color: '#00d9ff99', letterSpacing: 1 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -326,9 +368,29 @@ function Tribe() {
               {t.perks.map((p) => (
                 <div key={p} style={{ fontSize: 13, color: '#fff', marginBottom: 6 }}>✦ {p}</div>
               ))}
-              <button className={`btn ${t.featured ? 'btn-gold' : 'btn-cyan'}`} style={{ marginTop: 12, width: '100%', justifyContent: 'center' }}>
-                {t.price === '$0' ? 'JOIN FREE' : 'SUBSCRIBE'}
-              </button>
+              {/* Phase 1.1 — these were <button> elements with no onClick: a
+                  visitor clicking SUBSCRIBE on the paid tier got nothing at
+                  all. No checkout has been faked. The free tier now opens a
+                  real enquiry email; the paid tier shows an honest unavailable
+                  state until Stripe subscription checkout is connected. */}
+              {t.price === '$0' ? (
+                <a className="btn btn-cyan" href={joinFreeMailto()} style={{ marginTop: 12, width: '100%', justifyContent: 'center' }}>
+                  JOIN FREE
+                </a>
+              ) : (
+                <>
+                  <span
+                    className="btn"
+                    aria-disabled="true"
+                    style={{ marginTop: 12, width: '100%', justifyContent: 'center', background: 'transparent', color: '#00d9ff99', border: '1px solid #00d9ff44', cursor: 'default' }}
+                  >
+                    SIGN-UP OPENING SOON
+                  </span>
+                  <div style={{ fontSize: 11, color: '#00d9ff99', marginTop: 8, textAlign: 'center' }}>
+                    Paid membership is not open yet. Join on the free CUB tier and you will hear first.
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>

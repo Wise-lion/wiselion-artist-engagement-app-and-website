@@ -27,7 +27,10 @@ function answer(raw: string): Msg {
   if (has('merch', 'shop', 'buy', 'tee', 'shirt', 'drop', 'cop', 'store', 'clothing', 'hoodie', 'wear'))
     return {
       from: 'bard',
-      text: "The Drop is a limited run of regal tees — anime, synthwave, graffiti, ukiyo-e and more, $44–$52. Each purchase protects real lions. 🦁",
+      // Phase 1.1 — the closing sentence "Each purchase protects real lions."
+      // was removed: no such arrangement has been verified, and a chatbot
+      // repeating it is still a public claim.
+      text: "The Drop is a limited run of regal tees — anime, synthwave, graffiti, ukiyo-e and more, $44–$52. 🦁",
       actions: [
         { label: 'See the Drop', go: 'merch' },
         { label: 'Open the store', href: SHOP_URL },
@@ -38,17 +41,21 @@ function answer(raw: string): Msg {
   if (has('music', 'song', 'listen', 'stream', 'spotify', 'apple', 'track', 'album', 'ep', 'play'))
     return {
       from: 'bard',
-      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. Hear the latest below, or stream on your platform of choice.",
+      // Phase 1.1 — "stream on your platform of choice" and a "Streaming links"
+      // button implied published streaming destinations. None are confirmed, so
+      // the answer now offers only what actually works: playback on the site.
+      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. Two tracks play right here on the site; streaming links aren't published yet.",
       actions: [
         { label: 'Play on site', go: 'music' },
-        { label: 'Streaming links', go: 'music' },
       ],
     };
 
   if (has('member', 'tribe', 'pride', 'join', 'subscribe', 'tier', 'passport', 'throne', 'perk', 'vip'))
     return {
       from: 'bard',
-      text: "Join the Tribe: CUB is free, KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives), THRONE ROOM is $15/mo (backstage streams, first-dibs merch, credits).",
+      // Phase 1.1 — the THRONE ROOM ($15/mo) tier was removed from this answer:
+      // it is not an active offer, and only free + $5 may be presented.
+      text: "Join the Tribe: CUB is free (community, show announcements, public drops) and KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives). Paid sign-up isn't open yet — the free tier is, and you'll hear first.",
       actions: [
         { label: 'See the tiers', go: 'tribe' },
       ],
@@ -57,14 +64,20 @@ function answer(raw: string): Msg {
   if (has('mission', 'lion', 'charity', 'conserv', 'ranger', 'poach', 'cause', 'donate', 'impact'))
     return {
       from: 'bard',
-      text: "Every crown serves the wild. A share of all we make funds rangers, anti-poaching patrols, and lion habitat protection. Reign like a king, protect the king of beasts.",
+      // Phase 1.1 — this previously claimed "a share of all we make funds
+      // rangers, anti-poaching patrols, and lion habitat protection". No such
+      // arrangement has been verified. The answer now points at the sourced
+      // mission page instead of describing funding that cannot be evidenced.
+      text: "Three commitments stand behind the crown: the lions, an end to modern slavery, and historical memory. The mission page sets out each one with its sources — and says where a figure can't be confirmed.",
       actions: [{ label: 'Read the Mission', go: 'mission' }],
     };
 
   if (has('tour', 'show', 'ticket', 'concert', 'live', 'gig', 'event', 'city', 'venue'))
     return {
       from: 'bard',
-      text: "The court travels. Check the tour dates for a city near you — some nights are already low-stock or sold out.",
+      // Phase 1.1 — this said "some nights are already low-stock or sold out",
+      // which asserted ticket scarcity for shows that were placeholder data.
+      text: "The court travels, but no dates are on the calendar yet. Follow the socials for the announcement — or ask about booking a show.",
       actions: [{ label: 'Tour dates', go: 'tours' }],
     };
 

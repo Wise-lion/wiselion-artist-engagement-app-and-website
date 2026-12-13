@@ -95,6 +95,8 @@ export const INSTAGRAM_HANDLE = 'Wiselionlikeking';
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 export const TIKTOK_HANDLE = 'Wiselionlikeking';
 export const TIKTOK_URL = `https://tiktok.com/@${TIKTOK_HANDLE}`;
+export const YOUTUBE_HANDLE = 'Wiselionlikeking';
+export const YOUTUBE_URL = `https://youtube.com/@${YOUTUBE_HANDLE}`;
 
 // Build a mailto: link pre-filled with the product, so orders arrive ready to
 // fulfil. Swap to real per-product checkout URLs later (set buyUrl on MERCH).

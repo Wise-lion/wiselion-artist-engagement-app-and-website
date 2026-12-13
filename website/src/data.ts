@@ -17,7 +17,20 @@
 // source exists for it. Placeholder content is never shipped as fact.
 // =============================================================================
 
-export const MUSIC = [
+// FEATURED SONG — the one song shown on the homepage Music section and on the
+// Road to 2,000 page. The file is /public/music/as-it-is-in-heaven.mp3.
+export const FEATURED_SONG = {
+  title: 'As It Is in Heaven, So Shall It Be on the Earth',
+  src: '/music/as-it-is-in-heaven.mp3',
+  videoSrc: '/music/as-it-is-in-heaven-lyric-video.mp4',
+  poster: '/music/as-it-is-in-heaven-poster.jpg',
+  sub: 'WISELION · FEATURED SONG',
+  campaignLine: 'The anthem of the Road to 2,000, the campaign to found a Tribe of 2,000.',
+};
+
+// REMOVED FROM THE SITE (owner request): these placeholder titles were shown as
+// releases. Kept here only so the change is reversible; nothing renders them.
+export const MUSIC_PREVIOUS_ARCHIVE = [
   { title: 'GOLDEN ROAR', kind: 'Single', year: '2026' },
   { title: 'NEON PRIDE', kind: 'EP', year: '2025' },
   { title: 'KING OF THE PRIDE', kind: 'Single', year: '2025' },
@@ -109,22 +122,27 @@ export const joinFreeMailto = () =>
     `I'd like to join the Tribe on the free CUB tier.\n\nYour name:\nYour email:\nCity:\n\n(Wiselion will add you to show announcements and public drops.)`
   )}`;
 
-// The real storefront (Big Cartel). COP NOW buttons open this until each tee
-// gets its own product URL (fill buyUrl per item once products are published).
+// The real storefront. NOT repointed: two Big Cartel shops exist — this one
+// and `shannon-lewis.bigcartel.com`, the admin the owner signs into. Which is
+// the real shop is UNRESOLVED, and `wiselion.bigcartel.com` is in maintenance
+// mode with no published products. Nothing links to it as a checkout; see the
+// `buyUrl` note below.
 export const SHOP_URL = 'https://wiselion.bigcartel.com';
 
-// Real tee artwork (shared with the app via /public/drop-reel/).
-// buyUrl: paste each product's Printful / Teespring / Stripe link here. When
-// empty, the button falls back to SHOP_URL.
+// CORONATION — CHAPTER ONE. The five-product collection, replacing the six
+// placeholder tees. Artwork lives in /public/collection/ and is generated from
+// the print-ready masters in design-originals/print-ready/.
+//
+// Published on the Wiselion Printful Quick Store, 13 December 2026. Prices and
+// buyUrl must match the live listings; change them there first. An item with an
+// empty buyUrl shows its label and no button, and must never fall back to SHOP_URL.
 export const MERCH = [
-  { name: '“Like-King” Tee', price: '$48', tag: 'THE DROP', img: '/drop-reel/anime_tshirt_design.webp', buyUrl: '' },
-  { name: 'Synthwave Tee', price: '$48', tag: 'NEON DROP', img: '/drop-reel/synthwave_tshirt.webp', buyUrl: '' },
-  { name: 'Graffiti Tee', price: '$48', tag: 'WALL KING', img: '/drop-reel/graffiti_tshirt.webp', buyUrl: '' },
-  { name: 'Ukiyo-e Tee', price: '$52', tag: 'FLOATING WORLD', img: '/drop-reel/ukiyoe_tshirt.webp', buyUrl: '' },
-  { name: 'Stencil Tee', price: '$44', tag: 'SPRAY ICON', img: '/drop-reel/spray_paint_stencil.webp', buyUrl: '' },
-  { name: 'Vector Tee', price: '$44', tag: 'CLEAN CUT', img: '/drop-reel/minimalist_vector_v2.webp', buyUrl: '' },
+  { name: 'The Regalia Hoodie', price: '$55', tag: 'FLAGSHIP', img: '/collection/regalia-hoodie-model.webp', buyUrl: 'https://wiselion.printful.me/product/the-regalia-hoodie' },
+  { name: 'Like-King Tee', price: '$28', tag: 'THE DROP', img: '/collection/like-king-tee-model.webp', buyUrl: 'https://wiselion.printful.me/product/like-king-tee' },
+  { name: 'Vector Tee', price: '$28', tag: 'CLEAN CUT', img: '/collection/vector-tee-model.webp', buyUrl: 'https://wiselion.printful.me/product/vector-tee' },
+  { name: 'The Crown Cap', price: '$30', tag: 'ACCESSORY', img: '/collection/crown-cap-model.webp', buyUrl: 'https://wiselion.printful.me/product/the-crown-cap' },
+  { name: 'Morning Counsel', price: '$16', tag: 'THE OBJECT', img: '/collection/morning-counsel.webp', buyUrl: 'https://wiselion.printful.me/product/morning-counsel-mug' },
 ];
-
 // ---------------------------------------------------------------------------
 // Mission pillars
 // ---------------------------------------------------------------------------
@@ -194,3 +212,17 @@ export const TIERS: Tier[] = [
   { name: 'CUB', price: '$0', sub: 'Free', perks: ['Join the Tribe community', 'Show announcements', 'Public drops'] },
   { name: 'KINGDOM PASSPORT', price: '$5', sub: 'per month', perks: ['Everything in Cub', 'Early ticket access', 'City stamps & rewards', 'Exclusive content'], featured: true },
 ];
+
+// ---------------------------------------------------------------------------
+// Wiselion Live — streaming destination
+// ---------------------------------------------------------------------------
+// DELIBERATELY EMPTY. No streaming channel has been confirmed as owned by
+// Wiselion, and the Phase 3 brief is explicit that account access must not be
+// assumed and no account created. Inventing a YouTube or Kick URL here would
+// send visitors to a channel that may not be his.
+//
+// To switch the section on, put the confirmed channel URL below and name the
+// platform. Nothing else needs to change: the live/upcoming/offline states are
+// driven by the server's own stream records, not by this constant.
+export const LIVE_PLATFORM = 'YouTube';
+export const LIVE_CHANNEL_URL = '';

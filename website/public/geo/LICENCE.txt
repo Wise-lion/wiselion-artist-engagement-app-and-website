@@ -1,0 +1,18 @@
+land.json — basemap outlines for God's Eye View
+================================================
+Source:  Natural Earth, 1:110m physical "land" layer
+         https://www.naturalearthdata.com/
+Licence: PUBLIC DOMAIN. Natural Earth states: "All versions of Natural Earth
+         raster + vector map data found on this website are in the public
+         domain. You may use the maps in any manner, including modifying the
+         content and design, electronic dissemination, and offset printing."
+         No attribution is required, and commercial use is permitted.
+         Attribution is given here regardless, as good practice.
+
+Processing applied (see the "note" field inside land.json):
+  - coordinates rounded to 0.1 degrees
+  - landmasses smaller than 12 square degrees omitted
+  - 30 rings / 4,000 points retained, 52 KB
+
+This file is a DECORATIVE BASEMAP. It is not a political boundary dataset and
+makes no claim about borders, sovereignty or disputed territory.

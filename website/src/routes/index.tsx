@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from '../App';
 import Mission from './Mission';
+import RoadTo2000 from './RoadTo2000';
 import NotFound from './NotFound';
 
 /**
@@ -32,6 +33,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/mission" element={<Mission />} />
+        <Route path="/road-to-2000" element={<RoadTo2000 />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

@@ -1,281 +1,366 @@
-/* Wiselion cyberpunk design system — Claude-native rebuild (Manus-free).
-   Palette + type harvested from the original site's index.css. */
-:root {
-  --neon-pink: #ff006e;
-  --neon-cyan: #00d9ff;
-  --neon-gold: #ffd60a;
-  --neon-purple: #b500ff;
-  --black: #0a0a0a;
-  --charcoal: #1a1a1a;
-  --gray: #2d2d2d;
-  --regal-gold: #e7c463; /* bridge color shared with the app + Drop Reel */
-  --display: 'Orbitron', sans-serif;
-  --mono: 'Space Mono', monospace;
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   WISELION — design system
+   Phase 2: the neon-cyberpunk palette was replaced by the owner-approved
+   obsidian / gold / bronze identity taken from the hero film.
 
-/* ── W1 · Movement design system ──────────────────────────────────────────
-   Additive only: a second :root block, so no declaration above is touched.
-   Nothing consumes these tokens yet, so the site renders identically. The
-   legacy --neon-* palette stays in place while pages migrate one at a time.
-   Type tokens are named --brand-* because --display is already Orbitron's. */
+   Legacy --neon-* names are KEPT as aliases pointing at the new palette, so
+   every existing consumer (inline styles in App.tsx, DropReel, AudioPlayer)
+   migrates with the token rather than needing 400 lines of hand edits.
+   ═══════════════════════════════════════════════════════════════════════════ */
 :root {
-  --ink:    #0A0A0B;   /* page ground */
-  --char:   #141417;   /* cards, panels */
-  --char-2: #1D1D21;   /* raised surface */
-  --line:   #2A2A30;   /* hairline */
-  --paper:  #EDE7DD;   /* body text */
-  --mute:   #8C867C;   /* secondary text */
-  --bronze: #B08D57;   /* accent — used sparingly */
-  --amber:  #D2A05A;   /* single highlight */
+  /* ── Approved palette ─────────────────────────────────────────────────── */
+  --ob:      #0B0C0E;   /* obsidian — page ground */
+  --char:    #17191D;   /* charcoal — panels, surfaces */
+  --char-2:  #202329;   /* alternate charcoal — secondary surfaces */
+  --panel:   #121416;   /* deep panel — cards, containers */
+  --ivory:   #F2EFE7;   /* warm ivory — main text */
+  --warm:    #AAA69B;   /* warm grey — secondary text */
+  --gold:    #D4AF37;   /* royal gold — primary accent */
+  --bronze:  #A8753F;   /* bronze — secondary accent */
+  --line:    #51402B;   /* dark bronze — borders, dividers */
+  --brown:   #261E18;   /* deep brown — supporting surfaces */
+  --warn:    #D9B66D;   /* gold warning */
+  --ok:      #9AE4B8;   /* soft green — success */
+  --on-gold: #0F0E0D;   /* text on gold */
+
+  /* Supporting blue — SAMPLED from wiselion-hero-gold.mp4, not invented.
+     The tech halo averages rgb(57,107,201); the deeper field rgb(76,113,192).
+     Used only for technological accents. It never competes with gold. */
+  --blue:      #396BC9;
+  --blue-deep: #16233F;
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --display: 'Orbitron', sans-serif;              /* wordmark + eyebrows only */
+  --mono: 'Space Mono', monospace;                /* technical labels only */
   --brand-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --brand-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ── Spacing scale ────────────────────────────────────────────────────── */
+  --s-1: 8px; --s-2: 14px; --s-3: 22px; --s-4: 34px; --s-5: 56px; --s-6: 88px;
+
+  /* ── Legacy aliases — repointed, not deleted ──────────────────────────── */
+  --neon-pink:   var(--bronze);
+  --neon-cyan:   var(--warm);
+  --neon-gold:   var(--gold);
+  --neon-purple: var(--bronze);
+  --black:       var(--ob);
+  --charcoal:    var(--char);
+  --gray:        var(--char-2);
+  --regal-gold:  var(--gold);
+
+  /* W1 movement tokens — kept; /mission consumes them. Repointed to the
+     approved palette so the Mission page inherits the new identity free. */
+  --ink: var(--ob); --paper: var(--ivory); --mute: var(--warm);
+  --amber: var(--warn);
 }
 
-/* Works layer — the futuristic Wiselion identity, scoped.
-   Only inside a .works container do these three tokens change. Nothing
-   outside one can reach them, which is what keeps cyan out of the site's
-   furniture: navigation, buttons and checkout live outside the scope. */
-.works {
-  --bronze: #39C6D6;
-  --amber:  #6FE3EF;
-  --char:   #0D1619;
-}
+/* The futuristic Wiselion identity survives as a scoped override only.
+   Nothing outside a .works container can reach it, which keeps it out of
+   site chrome. Now sourced from the film's own blue. */
+.works { --bronze: var(--blue); --amber: #6E9BE8; --char: var(--blue-deep); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--black);
-  color: var(--neon-cyan);
-  font-family: var(--mono);
+  background: var(--ob);
+  color: var(--ivory);
+  font-family: var(--brand-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { font-family: var(--display); color: #fff; margin: 0; }
+p { color: var(--warm); }
 
-/* --- HUD corner-bracket frame --- */
+/* ── Type scale ───────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--brand-display);
+  color: var(--ivory);
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: .005em;
+}
+h1 { font-size: clamp(40px, 7vw, 64px); }
+h2 { font-size: clamp(28px, 4.4vw, 44px); }
+h3 { font-size: clamp(20px, 2.6vw, 26px); }
+
+/* ── HUD corner brackets — bronze, not neon ───────────────────────────── */
 .hud { position: relative; }
 .hud::before, .hud::after,
 .hud > .c-bl, .hud > .c-br {
   content: ''; position: absolute; width: 22px; height: 22px; pointer-events: none;
+  opacity: .55;
 }
-.hud::before { top: 10px; left: 10px; border-left: 2px solid var(--neon-cyan); border-top: 2px solid var(--neon-cyan); }
-.hud::after { top: 10px; right: 10px; border-right: 2px solid var(--neon-cyan); border-top: 2px solid var(--neon-cyan); }
-.hud > .c-bl { bottom: 10px; left: 10px; border-left: 2px solid var(--neon-pink); border-bottom: 2px solid var(--neon-pink); }
-.hud > .c-br { bottom: 10px; right: 10px; border-right: 2px solid var(--neon-pink); border-bottom: 2px solid var(--neon-pink); }
+.hud::before { top: 14px; left: 14px; border-left: 1px solid var(--gold); border-top: 1px solid var(--gold); }
+.hud::after { top: 14px; right: 14px; border-right: 1px solid var(--gold); border-top: 1px solid var(--gold); }
+.hud > .c-bl { bottom: 14px; left: 14px; border-left: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze); }
+.hud > .c-br { bottom: 14px; right: 14px; border-right: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze); }
 
-/* --- neon buttons (angled corners) --- */
+/* ── Buttons — square, no clip-path, no glow ──────────────────────────── */
 .btn {
-  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 1px;
-  padding: 12px 28px; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px;
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  transition: transform .12s, box-shadow .12s;
+  font-family: var(--brand-body); font-weight: 600; font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 13px 26px; cursor: pointer; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 2px;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn-pink { background: var(--neon-pink); color: var(--black); box-shadow: 0 0 22px #ff006e88; }
-.btn-cyan { background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); box-shadow: 0 0 18px #00d9ff55; }
-.btn-gold { background: linear-gradient(180deg, #ffe98a, #ffd60a 50%, #c9a227); color: #1a1206; box-shadow: 0 0 22px #ffd60a66; }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* Primary — solid gold. One per section. */
+.btn-gold { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.btn-gold:hover { background: var(--warn); border-color: var(--warn); }
+/* Secondary — bronze outline */
+.btn-cyan { background: transparent; color: var(--ivory); border-color: var(--line); }
+.btn-cyan:hover { border-color: var(--gold); color: var(--gold); }
+/* Tertiary — bronze fill */
+.btn-pink { background: var(--bronze); color: var(--ivory); border-color: var(--bronze); }
+.btn-pink:hover { background: #B9834A; border-color: #B9834A; }
 
-/* --- layout helpers --- */
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-.section { padding: 72px 0; }
-.eyebrow { font-family: var(--display); font-size: 13px; letter-spacing: 3px; color: #00d9ff99; margin-bottom: 16px; }
-.glow-cyan { text-shadow: 0 0 14px var(--neon-cyan); }
-.glow-pink { text-shadow: 0 0 14px var(--neon-pink); }
+/* ── Layout ───────────────────────────────────────────────────────────── */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-3); }
+.section { padding: var(--s-6) 0; border-top: 1px solid rgba(81,64,43,.4); }
+.eyebrow {
+  font-family: var(--display); font-size: 11px; letter-spacing: .32em;
+  color: var(--gold); margin-bottom: var(--s-2); text-transform: uppercase;
+}
+.section h2 { margin-bottom: var(--s-4); }
+.lede { color: var(--warm); max-width: 62ch; font-size: 17px; }
+.glow-cyan, .glow-pink { text-shadow: none; }  /* glow retired */
 
-/* --- card --- */
+/* ── Cards ────────────────────────────────────────────────────────────── */
 .card {
-  background: var(--charcoal); border: 1px solid #00d9ff44; padding: 20px;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  background: var(--panel);
+  border: 1px solid rgba(81,64,43,.55);
+  padding: var(--s-3);
+  border-radius: 3px;
+  transition: border-color .16s ease, background .16s ease;
 }
-.card.pink { border-color: #ff006e55; }
-.card.gold { border-color: #ffd60a55; }
-.card.purple { border-color: #b500ff55; }
+.card:hover { border-color: var(--line); background: var(--char); }
+.card.pink, .card.gold, .card.purple { border-color: rgba(81,64,43,.55); }
+.card.gold { border-color: rgba(212,175,55,.3); }
 
-.grid { display: grid; gap: 16px; }
+.grid { display: grid; gap: var(--s-3); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
-/* --- nav --- */
+/* ── Navigation ───────────────────────────────────────────────────────── */
 .nav {
-  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
-  background: #0a0a0acc; border-bottom: 1px solid #00d9ff44;
-  display: flex; align-items: center; justify-content: space-between; padding: 14px 22px;
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(11,12,14,.86);
+  border-bottom: 1px solid rgba(81,64,43,.5);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-2); padding: 14px var(--s-3);
 }
-.nav a { font-size: 12px; letter-spacing: 1px; color: #00d9ff99; }
-.nav a:hover { color: var(--neon-cyan); }
+.nav-brand {
+  font-family: var(--display); font-weight: 900; font-size: 18px;
+  letter-spacing: .14em; color: var(--gold); white-space: nowrap;
+}
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links a {
+  font-family: var(--brand-body); font-size: 12.5px; font-weight: 500;
+  letter-spacing: .1em; color: var(--ivory); text-transform: uppercase;
+  padding: 4px 0; border-bottom: 1px solid transparent; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.nav-social { color: var(--gold); display: inline-flex; align-items: center; }
+.nav-social:hover { color: var(--warn); }
+/* Burger — hidden above the mobile breakpoint */
+.nav-toggle {
+  display: none; background: transparent; border: 1px solid var(--line);
+  color: var(--ivory); border-radius: 2px; cursor: pointer;
+  width: 42px; height: 38px; align-items: center; justify-content: center;
+}
+.nav-toggle:hover { border-color: var(--gold); color: var(--gold); }
 
-/* --- hero (animated: breathing lion mask + flame wordmark + embers) --- */
-.hero { position: relative; text-align: center; padding: 90px 22px 80px; overflow: hidden; min-height: 560px; }
-
-/* Lion mask background — slow breathing pulse */
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative; text-align: center; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 0;
+  background: var(--ob);
+}
+/* Phase 3.1 — the film gets its own band and keeps its 16:9 shape, so the
+   mask is never cropped into and never covered. object-fit: cover still
+   prevents distortion; the aspect-ratio box means there is almost nothing to
+   crop at normal widths. */
+.hero-film {
+  position: relative; width: 100%;
+  aspect-ratio: 16 / 9; max-height: 64vh;
+  overflow: hidden; background: #000;
+}
+/* The film is the centrepiece: full-bleed, aspect preserved via object-fit. */
 .hero-media {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0.38; filter: saturate(1.12);
-  transform-origin: 50% 38%; animation: lionBreathe 6.4s ease-in-out infinite;
+  object-fit: cover; object-position: center center;
+  opacity: 1; filter: none; animation: none;
 }
-@keyframes lionBreathe {
-  0%, 100% { transform: scale(1); filter: saturate(1.12) brightness(1); }
-  50% { transform: scale(1.025); filter: saturate(1.3) brightness(1.1); }
-}
-
-/* Amber glow pulsing over the mask's eye sockets (screen-blended) */
-.eye-glow {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .85;
-  background:
-    radial-gradient(70px 56px at 39% 47%, rgba(255,205,110,.6), transparent 62%),
-    radial-gradient(70px 56px at 61% 47%, rgba(255,205,110,.6), transparent 62%),
-    radial-gradient(40px 34px at 50% 31%, rgba(120,190,255,.35), transparent 65%);
-  animation: eyePulse 3.4s ease-in-out infinite;
-}
-@keyframes eyePulse { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
-
-.hero-vignette { position: absolute; inset: 0; background: radial-gradient(74% 84% at 50% 38%, transparent 56%, #0a0a0a 100%); }
-.hero-veil { position: absolute; inset: 0; background: radial-gradient(70% 80% at 50% 30%, #b500ff22, transparent 70%); }
-.scanlines { position: absolute; inset: 0; pointer-events: none; opacity: .12;
-  background: repeating-linear-gradient(0deg, #00d9ff 0, #00d9ff 1px, transparent 1px, transparent 4px); }
-
-/* WISELION wordmark — animated flame gradient + flicker, with rising embers */
-.flame-wrap { position: relative; display: inline-block; padding: 6px 4px; }
-.hero h1 {
-  font-family: var(--display); margin: 0; font-size: 56px; letter-spacing: 4px; position: relative; z-index: 2;
-  background: linear-gradient(0deg, #ff2d00 0%, #ff7a00 22%, #ffb700 42%, #fff3c4 52%, #ffd60a 60%, #ff7a00 78%, #ff2d00 100%);
-  background-size: 100% 280%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 10px #ff7a0090) drop-shadow(0 0 26px #ff006e60);
-  animation: flameShift 2.6s linear infinite, flameFlicker 160ms steps(3) infinite;
-}
-@keyframes flameShift { 0% { background-position: 0% 10%; } 100% { background-position: 0% 130%; } }
-@keyframes flameFlicker {
-  0% { transform: translateY(0) skewX(0deg); }
-  30% { transform: translateY(-1px) skewX(.4deg); }
-  60% { transform: translateY(.5px) skewX(-.3deg); }
-  100% { transform: translateY(0) skewX(0deg); }
-}
-.ember {
-  position: absolute; bottom: 8px; width: 3px; height: 3px; border-radius: 50%;
-  background: #ffae42; box-shadow: 0 0 6px 2px #ff8c0099; pointer-events: none;
-  animation-name: emberRise; animation-timing-function: ease-out; animation-iteration-count: infinite;
-}
-@keyframes emberRise {
-  0% { transform: translate(0,0) scale(1); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: translate(var(--drift,8px),-90px) scale(.3); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-media, .eye-glow, .hero h1, .ember { animation: none !important; }
-}
-
-/* ---- Ask the Bard chatbot ---- */
-.bard-fab {
-  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
-  width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
-  font-size: 26px; color: #1a1206;
-  background: linear-gradient(180deg,#f8e39c,#e7c463 40%,#c9a227);
-  box-shadow: 0 6px 22px rgba(212,175,55,.45); transition: transform .15s ease;
-}
-.bard-fab:hover { transform: scale(1.08); }
-.bard-panel {
-  position: fixed; right: 20px; bottom: 88px; z-index: 1000;
-  width: min(360px, calc(100vw - 40px)); height: min(520px, calc(100vh - 130px));
-  display: flex; flex-direction: column; overflow: hidden;
-  background: #0b0b0f; border: 1px solid #ffd60a55; border-radius: 16px;
-  box-shadow: 0 18px 50px rgba(0,0,0,.6); animation: bardIn .18s ease;
-}
-@keyframes bardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.bard-head {
-  padding: 12px 16px; font-family: var(--display); color: #fff; font-size: 15px;
-  border-bottom: 1px solid #ffffff14; display: flex; align-items: center; gap: 8px;
-  background: linear-gradient(180deg,#141018,#0b0b0f);
-}
-.bard-sub { margin-left: auto; font-family: var(--mono); font-size: 9px; letter-spacing: 2px; color: #ffd60a99; }
-.bard-dot { width: 8px; height: 8px; border-radius: 50%; background: #35e07f; box-shadow: 0 0 8px #35e07f; }
-.bard-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.bard-row { display: flex; }
-.bard-row.you { justify-content: flex-end; }
-.bard-bubble {
-  max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45;
-}
-.bard-bubble.bard { background: #17131f; color: #f1e9d6; border: 1px solid #ffd60a33; border-bottom-left-radius: 4px; }
-.bard-bubble.you { background: linear-gradient(180deg,#f8e39c,#e7c463); color: #1a1206; border-bottom-right-radius: 4px; }
-.bard-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-.bard-chip {
-  font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 20px; cursor: pointer;
-  background: transparent; color: var(--neon-gold); border: 1px solid #ffd60a66; transition: background .12s;
-}
-.bard-chip:hover { background: #ffd60a1a; }
-.bard-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #ffffff14; }
-.bard-input input {
-  flex: 1; background: #17131f; border: 1px solid #ffffff22; border-radius: 10px;
-  padding: 9px 12px; color: #fff; font-size: 13px; outline: none;
-}
-.bard-input input:focus { border-color: #ffd60a88; }
-.bard-input button {
-  border: none; cursor: pointer; border-radius: 10px; width: 40px; color: #1a1206;
-  background: linear-gradient(180deg,#f8e39c,#e7c463); font-size: 15px;
-}
-
-/* Hero background film. Overrides the still's breathe animation (the video has
-   its own motion) and sits a touch brighter so the lion reads behind the text. */
-.hero-video {
-  animation: none;
-  opacity: 1;
-  object-position: center 38%;
-}
-@media (max-width: 640px) { .hero-video { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
-
-/* Text scrim: keeps the wordmark/tagline legible over the hero film without
-   dulling the lion at the edges. Sits under the text (z-index 2), over video. */
-.hero-scrim {
+/* Legibility scrim only where text sits — the lion stays clear at centre. */
+/* Edge-only vignette. It blends the film into the page at the extreme edges
+   and deliberately does NOT darken the centre, where the face is. No text
+   sits on it any more, so it has no legibility work left to do. */
+.hero-vignette {
   position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(54% 42% at 50% 44%, rgba(6,5,10,.72), rgba(6,5,10,.35) 55%, transparent 78%);
+  background:
+    linear-gradient(to top, rgba(11,12,14,.55) 0%, rgba(11,12,14,.12) 9%, transparent 20%),
+    linear-gradient(to bottom, rgba(11,12,14,.5) 0%, transparent 14%),
+    linear-gradient(to right, rgba(11,12,14,.45) 0%, transparent 10%, transparent 90%, rgba(11,12,14,.45) 100%);
 }
+.hero-veil, .eye-glow, .scanlines, .hero-scrim { display: none; }
 
-/* ── Hero CTAs: top-right corner, clear of his face ───────────────────── */
+/* The wordmark band — beneath the film on its own ground, never over it. */
+.hero-inner {
+  position: relative; z-index: 3;
+  padding: var(--s-4) var(--s-3) var(--s-3);
+  background: var(--ob);
+}
+.hero h1 {
+  font-family: var(--brand-display);
+  font-size: clamp(34px, 6.2vw, 68px);
+  letter-spacing: .02em; line-height: 1;
+  color: var(--ivory);
+  background: none; -webkit-text-fill-color: currentColor;
+  filter: none; animation: none;
+  margin-bottom: 10px;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-tag {
+  font-family: var(--display); font-size: clamp(10px, 1.5vw, 12px);
+  letter-spacing: .42em; color: var(--ivory); text-transform: uppercase;
+  margin-bottom: var(--s-3); opacity: .95;
+}
 .hero-cta {
-  position: absolute; top: 22px; right: 22px; z-index: 3;
-  display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+  position: static; transform: none;
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
 }
-.hero-cta .btn { backdrop-filter: blur(3px); }
-@media (max-width: 760px) {
-  .hero-cta { top: auto; bottom: 92px; right: 50%; transform: translateX(50%); justify-content: center; }
-}
+.flame-wrap { position: relative; display: inline-block; }
+.ember { display: none; }
 
-/* ── Hero ticker: name + billing scrolling along the bottom edge ──────── */
+/* Ticker — bronze rule along the bottom edge, no glow */
 .hero-ticker {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-  overflow: hidden; padding: 14px 0;
-  background: linear-gradient(to top, rgba(6,5,10,.92), rgba(6,5,10,.55) 60%, transparent);
-  border-top: 1px solid rgba(255,196,0,.22);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  position: relative; z-index: 3;
+  overflow: hidden; padding: 12px 0;
+  background: var(--ob);
+  border-top: 1px solid rgba(81,64,43,.5);
+  border-bottom: 1px solid rgba(81,64,43,.5);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
-.hero-ticker-track { display: flex; width: max-content; animation: tickerScroll 26s linear infinite; }
+.hero-ticker-track { display: flex; width: max-content; animation: tickerScroll 38s linear infinite; }
 .hero-ticker-run { display: flex; flex: 0 0 auto; }
 .hero-ticker-item { display: inline-flex; align-items: center; }
 .hero-ticker-item b {
-  font-family: var(--display); font-weight: 400;
-  font-size: clamp(20px, 3.4vw, 38px); letter-spacing: .14em;
-  color: #ffd05a; text-shadow: 0 0 18px rgba(255,180,0,.45);
-  padding: 0 .55em; white-space: nowrap;
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(12px, 1.5vw, 16px); letter-spacing: .34em;
+  color: var(--warm); text-shadow: none;
+  padding: 0 .9em; white-space: nowrap; text-transform: uppercase;
 }
-.hero-ticker-item i {
-  font-style: normal; font-size: .5em; color: var(--neon-pink);
-  opacity: .9; transform: translateY(-.1em);
-}
+.hero-ticker-item i { font-style: normal; font-size: .62em; color: var(--gold); opacity: .8; }
 @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .hero-ticker:hover .hero-ticker-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hero-ticker-track { animation: none; } }
 
-/* Mobile hero: frame his face higher so the lower band is dark, then sit the
-   CTAs on that dark band above the ticker instead of across his chin. */
-@media (max-width: 760px) {
-  .hero-video, .hero-media { object-position: center 30%; }
-  /* No CTAs over the film on phones: the nav carries them at the top, the
-     ticker runs along the bottom, and Latest Release sits directly below.
-     Keeping them here as well just crowds his face. */
-  .hero-cta { display: none; }
-  .hero-ticker { padding: 10px 0; }
+/* ── Ask the Bard ─────────────────────────────────────────────────────── */
+.bard-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+  width: 54px; height: 54px; border-radius: 50%; cursor: pointer;
+  font-size: 23px; color: var(--on-gold);
+  background: var(--gold); border: 1px solid var(--warn);
+  box-shadow: 0 6px 20px rgba(0,0,0,.45); transition: background .15s ease;
+}
+.bard-fab:hover { background: var(--warn); }
+.bard-panel {
+  position: fixed; right: 20px; bottom: 86px; z-index: 1000;
+  width: min(360px, calc(100vw - 40px)); height: min(520px, calc(100vh - 130px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--char); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55); animation: bardIn .18s ease;
+}
+@keyframes bardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bard-head {
+  padding: 13px 16px; font-family: var(--brand-display); color: var(--ivory); font-size: 18px;
+  border-bottom: 1px solid rgba(81,64,43,.6); display: flex; align-items: center; gap: 8px;
+  background: var(--char-2);
+}
+.bard-sub { margin-left: auto; font-family: var(--display); font-size: 9px; letter-spacing: .22em; color: var(--gold); }
+.bard-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.bard-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bard-row { display: flex; }
+.bard-row.you { justify-content: flex-end; }
+.bard-bubble { max-width: 84%; padding: 10px 13px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+.bard-bubble.bard { background: var(--panel); color: var(--ivory); border: 1px solid rgba(81,64,43,.6); border-bottom-left-radius: 2px; }
+.bard-bubble.you { background: var(--gold); color: var(--on-gold); border-bottom-right-radius: 2px; }
+.bard-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.bard-chip {
+  font-family: var(--brand-body); font-size: 11.5px; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  background: transparent; color: var(--gold); border: 1px solid var(--line); transition: border-color .12s;
+}
+.bard-chip:hover { border-color: var(--gold); }
+.bard-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(81,64,43,.6); }
+.bard-input input {
+  flex: 1; background: var(--ob); border: 1px solid var(--line); border-radius: 2px;
+  padding: 10px 12px; color: var(--ivory); font-size: 13.5px; outline: none; font-family: var(--brand-body);
+}
+.bard-input input:focus { border-color: var(--gold); }
+.bard-input button {
+  border: 1px solid var(--gold); cursor: pointer; border-radius: 2px; width: 42px; color: var(--on-gold);
+  background: var(--gold); font-size: 15px;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid rgba(81,64,43,.5); padding: var(--s-4) var(--s-3);
+  font-size: 12.5px; color: var(--warm); letter-spacing: .04em;
+  display: flex; flex-wrap: wrap; gap: var(--s-2);
+  justify-content: space-between; align-items: center;
+}
+.site-footer a { color: var(--gold); letter-spacing: .08em; }
+.site-footer a:hover { color: var(--warn); }
+
+/* ═══ Responsive — 1200 / 900 / 640 ═══════════════════════════════════ */
+@media (max-width: 1200px) { .wrap { max-width: 960px; } }
+
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  /* Phase 3 — the globe's control column and the player's caption column drop
+     beneath their subject rather than squeezing beside it. */
+  .globe-grid, .watch-grid { grid-template-columns: 1fr !important; }
+  .section { padding: var(--s-5) 0; }
+  .nav-links { gap: 10px 14px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .nav-links a { font-size: 11.5px; }
+}
+
+@media (max-width: 640px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .globe-grid canvas { height: 320px !important; }
+  /* The globe's zoom/reset controls must stay compact: the mobile rule that
+     makes buttons full-width would otherwise stack them over each other. */
+  .globe-controls .btn { width: auto; }
+  .section { padding: var(--s-4) 0; }
+  .wrap { padding: 0 18px; }
+  .nav { flex-wrap: wrap; padding: 12px 18px; }
+  .nav-toggle { display: inline-flex; }
+  /* Collapsed by default; the burger reveals a full-width stacked list, so
+     every destination stays reachable instead of overflowing off-screen. */
+  .nav-links {
+    display: none; order: 3; width: 100%;
+    flex-direction: column; align-items: flex-start; gap: 0;
+    margin-top: 10px; border-top: 1px solid rgba(81,64,43,.5);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { width: 100%; padding: 13px 0; border-bottom: 1px solid rgba(81,64,43,.3); }
+  .nav-social-row { display: flex; gap: 18px; padding: 14px 0 4px; }
+  .hero-film { max-height: 52vh; }
+  .hero-inner { padding: var(--s-3) var(--s-3) var(--s-2); }
+  .btn { width: 100%; }
+  .hero-cta .btn { width: auto; flex: 1 1 auto; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-ticker-track { animation: none; }
+  .bard-panel { animation: none; }
+  * { transition-duration: .01ms !important; }
 }

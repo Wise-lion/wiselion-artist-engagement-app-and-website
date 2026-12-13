@@ -3,7 +3,7 @@
 // quick-reply buttons that jump to sections or open the store / socials.
 // Upgrade path: swap `answer()` for a fetch to a Gemini function later.
 import { useEffect, useRef, useState } from 'react';
-import { SHOP_URL, INSTAGRAM_URL, TIKTOK_URL, ORDER_EMAIL, orderMailto } from './data';
+import { INSTAGRAM_URL, TIKTOK_URL, ORDER_EMAIL, orderMailto } from './data';
 
 type Action = { label: string; href?: string; go?: string; ask?: string };
 type Msg = { from: 'bard' | 'you'; text: string; actions?: Action[] };
@@ -30,11 +30,15 @@ function answer(raw: string): Msg {
       // Phase 1.1 — the closing sentence "Each purchase protects real lions."
       // was removed: no such arrangement has been verified, and a chatbot
       // repeating it is still a public claim.
-      text: "The Drop is a limited run of regal tees — anime, synthwave, graffiti, ukiyo-e and more, $44–$52. 🦁",
+      // Rewritten for CORONATION — CHAPTER ONE. The old line named six tees at
+      // $44–$52 that are no longer the collection, and called it a "limited
+      // run" — a scarcity claim with no number behind it. Prices are omitted
+      // because none has been set. "Open the store" was removed: that shop is
+      // in maintenance mode with no products, so the button went nowhere.
+      text: "Coronation — Chapter One is five pieces: a hoodie, two tees, a cap and a mug. Nothing is on sale yet — prices and sizes go up once they're confirmed. 🦁",
       actions: [
-        { label: 'See the Drop', go: 'merch' },
-        { label: 'Open the store', href: SHOP_URL },
-        { label: 'Email an order', href: orderMailto('Wiselion tee', '$48') },
+        { label: 'See the collection', go: 'merch' },
+        { label: 'Email to be told first', href: orderMailto('Coronation — Chapter One', 'price not yet set') },
       ],
     };
 
@@ -44,7 +48,7 @@ function answer(raw: string): Msg {
       // Phase 1.1 — "stream on your platform of choice" and a "Streaming links"
       // button implied published streaming destinations. None are confirmed, so
       // the answer now offers only what actually works: playback on the site.
-      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. Two tracks play right here on the site; streaming links aren't published yet.",
+      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. The featured song, As It Is in Heaven, So Shall It Be on the Earth, plays right here on the site; streaming links aren't published yet.",
       actions: [
         { label: 'Play on site', go: 'music' },
       ],

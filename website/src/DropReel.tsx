@@ -84,11 +84,14 @@ export default function DropReel() {
     body = (
       <div style={{ ...center, opacity: op, background: 'radial-gradient(80% 55% at 50% 38%,rgba(212,175,55,.18),rgba(8,6,7,.96))' }}>
         <img src={IMG('anime_tshirt_design.webp')} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.14 }} />
-        <div style={{ position: 'relative', fontFamily: MONO, fontSize: 11, letterSpacing: 6, color: '#d4af37' }}>THE DROP · LIMITED RUN · 250 PCS</div>
+        <div style={{ position: 'relative', fontFamily: MONO, fontSize: 11, letterSpacing: 6, color: '#d4af37' }}>CORONATION · CHAPTER ONE · FIVE PIECES</div>
         <img src={IMG('anime_tshirt_design.webp')} alt="Like-King Tee" style={{ position: 'relative', width: 150, height: 150, objectFit: 'cover', borderRadius: 10, border: '2px solid #d4af37', marginTop: 12, boxShadow: '0 0 36px rgba(212,175,55,.3)' }} />
         <div style={{ position: 'relative', fontFamily: "'Cinzel',serif", fontWeight: 700, fontSize: 15, color: '#f6efdc', marginTop: 10 }}>“LIKE-KING” TEE</div>
-        <div style={{ position: 'relative', fontFamily: DISP, fontSize: 40, color: GOLD, marginTop: 4 }}>$48</div>
-        <a href="#merch" style={{ position: 'relative', marginTop: 12, padding: '10px 26px', borderRadius: 8, background: 'linear-gradient(180deg,#f8e39c,#e7c463 40%,#c9a227)', color: '#1a1206', fontFamily: DISP, fontSize: 18, letterSpacing: 1, transform: `scale(${pulse})`, textDecoration: 'none' }}>COP NOW →</a>
+        {/* Was "$48", beside a "LIMITED RUN · 250 PCS" line. Neither had a source:
+            no price has been costed and no edition size was ever decided. Both
+            were public claims about a product that does not exist yet. */}
+        <div style={{ position: 'relative', fontFamily: DISP, fontSize: 17, letterSpacing: 3, color: GOLD, marginTop: 8 }}>OPENING SOON</div>
+        <a href="#merch" style={{ position: 'relative', marginTop: 12, padding: '10px 26px', borderRadius: 8, background: 'linear-gradient(180deg,#f8e39c,#e7c463 40%,#c9a227)', color: '#1a1206', fontFamily: DISP, fontSize: 18, letterSpacing: 1, transform: `scale(${pulse})`, textDecoration: 'none' }}>SEE THE COLLECTION →</a>
       </div>
     );
   }

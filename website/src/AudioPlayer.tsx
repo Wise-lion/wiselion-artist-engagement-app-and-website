@@ -54,8 +54,8 @@ export default function AudioPlayer({ src, title, sub }: { src: string; title: s
         aria-label={playing ? 'Pause' : 'Play'}
         style={{
           width: 56, height: 56, flexShrink: 0, cursor: 'pointer', border: 'none',
-          background: 'var(--neon-pink)', color: '#0a0a0a', fontSize: 22,
-          boxShadow: '0 0 22px #ff006e88',
+          background: 'var(--gold)', color: 'var(--panel)', fontSize: 22,
+          boxShadow: 'none',
           clipPath: 'polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)',
         }}
       >
@@ -63,13 +63,13 @@ export default function AudioPlayer({ src, title, sub }: { src: string; title: s
       </button>
 
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: 'var(--display)', color: '#fff', fontSize: 16, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</div>
-        {sub && <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--neon-pink)', letterSpacing: 2 }}>{sub}</div>}
+        <div style={{ fontFamily: 'var(--display)', color: 'var(--ivory)', fontSize: 16, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</div>
+        {sub && <div style={{ fontFamily: 'var(--brand-body)', fontSize: 11, color: 'var(--gold)', letterSpacing: 2 }}>{sub}</div>}
 
-        <div onClick={seek} style={{ marginTop: 10, height: 8, background: '#0a0a0a', cursor: 'pointer', position: 'relative', border: '1px solid #00d9ff44' }}>
-          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct}%`, background: 'var(--neon-cyan)', boxShadow: '0 0 10px var(--neon-cyan)' }} />
+        <div onClick={seek} style={{ marginTop: 10, height: 8, background: 'var(--panel)', cursor: 'pointer', position: 'relative', border: '1px solid var(--line)' }}>
+          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct}%`, background: 'var(--warm)', boxShadow: '0 0 10px var(--neon-cyan)' }} />
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 11, color: '#00d9ff99', marginTop: 4 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--brand-body)', fontSize: 11, color: 'var(--warm)', marginTop: 4 }}>
           <span>{fmt(pos)}</span><span>{fmt(dur)}</span>
         </div>
       </div>

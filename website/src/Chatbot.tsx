@@ -3,18 +3,18 @@
 // quick-reply buttons that jump to sections or open the store / socials.
 // Upgrade path: swap `answer()` for a fetch to a Gemini function later.
 import { useEffect, useRef, useState } from 'react';
-import { SHOP_URL, INSTAGRAM_URL, TIKTOK_URL, ORDER_EMAIL, orderMailto } from './data';
+import { INSTAGRAM_URL, TIKTOK_URL, ORDER_EMAIL, orderMailto } from './data';
 
 type Action = { label: string; href?: string; go?: string; ask?: string };
 type Msg = { from: 'bard' | 'you'; text: string; actions?: Action[] };
 
 const GREETING: Msg = {
   from: 'bard',
-  text: "I am the Bard of Wiselion. 👑 Ask, and the Pride shall answer. What calls to you?",
+  text: "I am the Bard of Wiselion. 👑 Ask, and the Tribe shall answer. What calls to you?",
   actions: [
     { label: '🛍️ The Drop', ask: 'merch' },
     { label: '🎵 Music', ask: 'music' },
-    { label: '👑 Join the Pride', ask: 'membership' },
+    { label: '👑 Join the Tribe', ask: 'membership' },
     { label: '🦁 The Mission', ask: 'mission' },
   ],
 };
@@ -27,44 +27,61 @@ function answer(raw: string): Msg {
   if (has('merch', 'shop', 'buy', 'tee', 'shirt', 'drop', 'cop', 'store', 'clothing', 'hoodie', 'wear'))
     return {
       from: 'bard',
-      text: "The Drop is a limited run of regal tees — anime, synthwave, graffiti, ukiyo-e and more, $44–$52. Each purchase protects real lions. 🦁",
+      // Phase 1.1 — the closing sentence "Each purchase protects real lions."
+      // was removed: no such arrangement has been verified, and a chatbot
+      // repeating it is still a public claim.
+      // Rewritten for CORONATION — CHAPTER ONE. The old line named six tees at
+      // $44–$52 that are no longer the collection, and called it a "limited
+      // run" — a scarcity claim with no number behind it. Prices are omitted
+      // because none has been set. "Open the store" was removed: that shop is
+      // in maintenance mode with no products, so the button went nowhere.
+      text: "Coronation — Chapter One is five pieces: a hoodie, two tees, a cap and a mug. Nothing is on sale yet — prices and sizes go up once they're confirmed. 🦁",
       actions: [
-        { label: 'See the Drop', go: 'merch' },
-        { label: 'Open the store', href: SHOP_URL },
-        { label: 'Email an order', href: orderMailto('Wiselion tee', '$48') },
+        { label: 'See the collection', go: 'merch' },
+        { label: 'Email to be told first', href: orderMailto('Coronation — Chapter One', 'price not yet set') },
       ],
     };
 
   if (has('music', 'song', 'listen', 'stream', 'spotify', 'apple', 'track', 'album', 'ep', 'play'))
     return {
       from: 'bard',
-      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. Hear the latest below, or stream on your platform of choice.",
+      // Phase 1.1 — "stream on your platform of choice" and a "Streaming links"
+      // button implied published streaming destinations. None are confirmed, so
+      // the answer now offers only what actually works: playback on the site.
+      text: "Wiselion is the Artist-king — raw lyricism over cinematic production. The featured song, As It Is in Heaven, So Shall It Be on the Earth, plays right here on the site; streaming links aren't published yet.",
       actions: [
         { label: 'Play on site', go: 'music' },
-        { label: 'Streaming links', go: 'music' },
       ],
     };
 
-  if (has('member', 'pride', 'join', 'subscribe', 'tier', 'passport', 'throne', 'perk', 'vip'))
+  if (has('member', 'tribe', 'pride', 'join', 'subscribe', 'tier', 'passport', 'throne', 'perk', 'vip'))
     return {
       from: 'bard',
-      text: "Join the Pride: CUB is free, KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives), THRONE ROOM is $15/mo (backstage streams, first-dibs merch, credits).",
+      // Phase 1.1 — the THRONE ROOM ($15/mo) tier was removed from this answer:
+      // it is not an active offer, and only free + $5 may be presented.
+      text: "Join the Tribe: CUB is free (community, show announcements, public drops) and KINGDOM PASSPORT is $5/mo (early tickets, city stamps, exclusives). Paid sign-up isn't open yet — the free tier is, and you'll hear first.",
       actions: [
-        { label: 'See the tiers', go: 'pride' },
+        { label: 'See the tiers', go: 'tribe' },
       ],
     };
 
   if (has('mission', 'lion', 'charity', 'conserv', 'ranger', 'poach', 'cause', 'donate', 'impact'))
     return {
       from: 'bard',
-      text: "Every crown serves the wild. A share of all we make funds rangers, anti-poaching patrols, and lion habitat protection. Reign like a king, protect the king of beasts.",
+      // Phase 1.1 — this previously claimed "a share of all we make funds
+      // rangers, anti-poaching patrols, and lion habitat protection". No such
+      // arrangement has been verified. The answer now points at the sourced
+      // mission page instead of describing funding that cannot be evidenced.
+      text: "Three commitments stand behind the crown: the lions, an end to modern slavery, and historical memory. The mission page sets out each one with its sources — and says where a figure can't be confirmed.",
       actions: [{ label: 'Read the Mission', go: 'mission' }],
     };
 
   if (has('tour', 'show', 'ticket', 'concert', 'live', 'gig', 'event', 'city', 'venue'))
     return {
       from: 'bard',
-      text: "The court travels. Check the tour dates for a city near you — some nights are already low-stock or sold out.",
+      // Phase 1.1 — this said "some nights are already low-stock or sold out",
+      // which asserted ticket scarcity for shows that were placeholder data.
+      text: "The court travels, but no dates are on the calendar yet. Follow the socials for the announcement — or ask about booking a show.",
       actions: [{ label: 'Tour dates', go: 'tours' }],
     };
 
@@ -106,7 +123,7 @@ function answer(raw: string): Msg {
     actions: [
       { label: '🛍️ The Drop', ask: 'merch' },
       { label: '🎵 Music', ask: 'music' },
-      { label: '👑 Join the Pride', ask: 'membership' },
+      { label: '👑 Join the Tribe', ask: 'membership' },
       { label: '📫 Contact', ask: 'contact' },
     ],
   };
@@ -183,7 +200,7 @@ export default function Chatbot() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about drops, music, the Pride…"
+              placeholder="Ask about drops, music, the Tribe…"
               aria-label="Message the Bard"
             />
             <button type="submit" aria-label="Send">➤</button>

@@ -40,6 +40,8 @@ export interface LiveMedia {
   artworkUrl?: string;
   durationSec?: number;
   platformLinks?: Record<string, string>;
+  /** Optional WebVTT caption track, when one has been supplied. */
+  captionsUrl?: string;
 }
 
 export interface LiveStream {
@@ -57,5 +59,61 @@ export const getLiveProducts = (fallback: LiveProduct[]) =>
 export const getLiveSongs = (fallback: LiveMedia[]) =>
   safeFetch<LiveMedia[]>('/public/media?kind=SONG', fallback);
 
+/**
+ * Phase 3 — featured communication videos. Uses the SAME existing public
+ * endpoint as songs, filtered to kind=VIDEO. No new backend route was added.
+ * The fallback is an empty list: with no API configured the player shows its
+ * honest "nothing published yet" state rather than inventing a film.
+ */
+export const getLiveVideos = () =>
+  safeFetch<LiveMedia[]>('/public/media?kind=VIDEO', [] as LiveMedia[]);
+
+/** Raw marker row from GET /api/public/markers (published markers only). */
+export interface LiveMarker {
+  id: string;
+  layer: 'PRIDE' | 'SHOWCASES' | 'EVENTS' | 'PRESENCE' | 'INTELLIGENCE';
+  lat: number;
+  lon: number;
+  place: string;
+  title: string;
+  description?: string;
+  date?: string;
+  status: 'ACTIVE' | 'UPCOMING' | 'HISTORICAL';
+  provenance: 'LIVE' | 'VERIFIED' | 'MANUAL' | 'DEMONSTRATION' | 'PLANNED';
+  mediaId?: string;
+  href?: string;
+  imageUrl?: string;
+}
+
+/**
+ * Published globe markers. The fallback is an empty list on purpose: with no
+ * API configured the globe shows its honest empty state rather than inventing
+ * a location. safeFetch also treats an empty array as "use the fallback",
+ * which here is the same empty array — so an empty database and an unreachable
+ * API both land on "nothing published", which is what the globe says.
+ */
+export const getLiveMarkers = () =>
+  safeFetch<LiveMarker[]>('/public/markers', [] as LiveMarker[]);
+
 export const getLiveStreams = (fallback: LiveStream[]) =>
   safeFetch<LiveStream[]>('/public/streams', fallback);
+
+/**
+ * The Road to 2,000 — verified membership aggregates from
+ * GET /api/public/membership-stats. Returns null when the API is not
+ * configured or unreachable, so the page shows "awaiting verification"
+ * rather than a guessed or zero number.
+ */
+export interface MembershipStats {
+  verifiedMembers: number;
+  target: number;
+  remaining: number;
+  percent: number;
+  countries: { code: string; members: number }[];
+  otherRegionsMembers: number;
+  unknownLocationMembers: number;
+  countryThreshold: number;
+  generatedAt: string;
+}
+export const getMembershipStats = () =>
+  safeFetch<MembershipStats | null>('/public/membership-stats', null);

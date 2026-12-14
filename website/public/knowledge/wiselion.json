@@ -1,0 +1,971 @@
+{
+ "version": 1,
+ "updated": "2026-12-14",
+ "entries": [
+  {
+   "id": "what-is",
+   "topic": "Identity and philosophy",
+   "title": "What is Wiselion?",
+   "match": [
+    "what is wiselion",
+    "who is wiselion",
+    "about wiselion",
+    "what is this",
+    "tell me about wiselion",
+    "movement",
+    "what are you about",
+    "what are you guys about",
+    "what is it about"
+   ],
+   "answer": "Wiselion is a creative and cultural movement. It brings together music, film, storytelling, technology, culture, collaboration and community, to inspire people to create, build, lead and contribute to something greater than themselves. Wiselion is also the masked artist at its front.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "At its heart is one declaration: \"Let us build the world. And we shall have a kingdom.\" Ask me about the philosophy, the mission or the music."
+  },
+  {
+   "id": "name",
+   "topic": "Identity and philosophy",
+   "title": "Wise-Lion-Like-King",
+   "match": [
+    "wise lion like king",
+    "wiselionlikeking",
+    "what does the name mean",
+    "meaning of the name",
+    "wise old lion",
+    "name"
+   ],
+   "answer": "Wise-Lion-Like-King means a wise lion, like a king. The Wise Old Lion already understands his purpose. He isn't searching for an identity or trying to become wise. That settled wisdom invites you to recognize your own potential.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "philosophy",
+   "topic": "Identity and philosophy",
+   "title": "Philosophy",
+   "match": [
+    "philosophy",
+    "believe",
+    "belief",
+    "values",
+    "principles",
+    "stand for",
+    "stands for",
+    "way of thinking"
+   ],
+   "answer": "Wisdom before reaction. Leadership as an attitude and a responsibility. Knowledge, vision, discipline and creativity. Courage without recklessness, respect rather than fear, independent thought, lifting others, and achieving together.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "It is about what you build and whom you lift, not about being above anyone."
+  },
+  {
+   "id": "crown",
+   "topic": "Mask, symbols, and visual identity",
+   "title": "The crown",
+   "match": [
+    "crown",
+    "what does the crown represent",
+    "the crown mean",
+    "wear your crown"
+   ],
+   "answer": "The crown is a responsibility, not proof that one person is better than another. \"Wear your crown\" is a reminder to carry your potential with care and to lift the people around you.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "mask",
+   "topic": "Mask, symbols, and visual identity",
+   "title": "The mask",
+   "match": [
+    "mask",
+    "why does wiselion wear a mask",
+    "why the mask",
+    "warmask",
+    "masked",
+    "hide his face",
+    "face covering",
+    "covering his face"
+   ],
+   "answer": "The mask is a symbol and a storytelling device. It says you are more than what appears on the surface, and that everyone has a story, a truth and potential. It lets people watching see themselves behind it.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "symbols",
+   "topic": "Mask, symbols, and visual identity",
+   "title": "Symbols",
+   "match": [
+    "symbol",
+    "third eye",
+    "crest",
+    "logo",
+    "colors",
+    "colours",
+    "gold",
+    "wardrobe",
+    "visual"
+   ],
+   "answer": "The visual language is the gold warmask, the third-eye ring mark, the lion crest and Wiselion gold with deep signal blue. You'll also see the three signs of the Tribe: 🦁👑🎭.",
+   "source": "Master Bible",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "kingdom",
+   "topic": "Identity and philosophy",
+   "title": "The declaration",
+   "match": [
+    "let us build the world",
+    "build the world",
+    "kingdom",
+    "we shall have a kingdom",
+    "declaration"
+   ],
+   "answer": "\"Let us build the world. And we shall have a kingdom.\" The kingdom is what people build together: creative work, institutions, opportunities, relationships, accomplishments and a lasting legacy. It is not a claim to territory or to being above others.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "mission",
+   "topic": "Mission and purpose",
+   "title": "Mission",
+   "match": [
+    "mission",
+    "purpose",
+    "why does wiselion exist",
+    "why the movement",
+    "goal",
+    "what are you trying to do",
+    "cause"
+   ],
+   "answer": "\"I exist to crown the youth. Every song is a coronation.\" The mission is to remind young people of their potential, identity, creativity, history and power to shape their future. It is bigger than music sales or fame.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "The website's Mission page also sets out three commitments with their sources: the lions, an end to modern slavery, and historical memory. It describes commitments, not funded programs.",
+   "actions": [
+    {
+     "label": "Mission page",
+     "href": "/mission"
+    }
+   ]
+  },
+  {
+   "id": "crown-youth",
+   "topic": "Mission and purpose",
+   "title": "Crowning the youth",
+   "match": [
+    "crown the youth",
+    "crowning the youth",
+    "youth",
+    "young people",
+    "coronation",
+    "every song is a coronation",
+    "kids"
+   ],
+   "answer": "Crowning the youth means reminding young people who they can be: their potential, identity, creativity and history. Every song is meant as a coronation. Music, film, storytelling and community work are ways to express it.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "Youth workshops are an idea for the future. None is running or scheduled that I can confirm."
+  },
+  {
+   "id": "lions",
+   "topic": "Mission and purpose",
+   "title": "Lions",
+   "match": [
+    "lions",
+    "lion activist",
+    "conservation",
+    "save the lions",
+    "wildlife"
+   ],
+   "answer": "Lions are one of the commitments on the Mission page, which states what published sources say about their decline. Wiselion does not claim that any purchase or contribution funds conservation.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Mission page",
+     "href": "/mission"
+    }
+   ]
+  },
+  {
+   "id": "tribe",
+   "topic": "Tribe of Kings and community",
+   "title": "Tribe of Kings",
+   "match": [
+    "tribe",
+    "tribe of kings",
+    "community",
+    "kings and queens",
+    "who are the tribe",
+    "followers",
+    "fans",
+    "pride",
+    "religion",
+    "religious",
+    "church",
+    "cult"
+   ],
+   "answer": "The Tribe of Kings is the Wiselion community, open to Kings and Queens. It stands for mutual respect, independent thought, creative participation, cultural expression, lifting young people, collaboration and shared responsibility. It is not a church, a religion or a political party.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "You can take part today by following, sharing and telling people about it. Paid membership is not open yet."
+  },
+  {
+   "id": "den",
+   "topic": "Tribe of Kings and community",
+   "title": "The Den",
+   "match": [
+    "den",
+    "the den",
+    "discord",
+    "gathering place",
+    "where does the tribe meet"
+   ],
+   "answer": "The Den is the intended gathering space for the Tribe: the creative home and community meeting place. It is planned, and I can't point you to an open Den yet.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "road",
+   "topic": "Road to 2,000 campaign",
+   "title": "Road to 2,000",
+   "match": [
+    "road to 2000",
+    "road to 2,000",
+    "2000",
+    "campaign",
+    "the road",
+    "founding member"
+   ],
+   "answer": "Road to 2,000 is the campaign to build an independent creative movement and grow its community to 2,000 founding members. It is about participation, audience and collective progress. Merchandise, voluntary support and paid membership are separate things.",
+   "source": "Website (live); Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14",
+   "more": "Only active paying members will count toward 2,000, and paid sign-up isn't open. I don't have a verified member count.",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "topic": "Public announcements and current status",
+   "title": "Member numbers",
+   "match": [
+    "how many members",
+    "member count",
+    "how many supporters",
+    "progress",
+    "how close",
+    "how much raised",
+    "how much money",
+    "countries"
+   ],
+   "answer": "I don't have a verified figure for members, supporters, countries or money raised, so I won't guess one.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    }
+   ]
+  },
+  {
+   "id": "exodus",
+   "topic": "Exodus Cycle mythology",
+   "title": "Exodus Cycle",
+   "match": [
+    "exodus",
+    "exodus cycle",
+    "trilogy",
+    "three eras",
+    "eras",
+    "creative universe",
+    "cinematic universe",
+    "story",
+    "films",
+    "film",
+    "movie"
+   ],
+   "answer": "The Exodus Cycle is the creative universe in three eras: BURNING, LEVIATHAN and STONE. It uses biblical parallels and cinematic storytelling to explore experiences many people share: inequality, silenced voices and liberation.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14",
+   "more": "It is a creative direction that unfolds over time. I can't promise release dates, and story details stay under wraps until they're released."
+  },
+  {
+   "id": "burning",
+   "topic": "Exodus Cycle mythology",
+   "title": "BURNING",
+   "match": [
+    "burning",
+    "burning bush",
+    "moses"
+   ],
+   "answer": "BURNING draws on Moses and the burning bush. Its themes are calling, purpose, liberation, courage and speaking up.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "leviathan",
+   "topic": "Exodus Cycle mythology",
+   "title": "LEVIATHAN",
+   "match": [
+    "leviathan",
+    "jonah",
+    "whale"
+   ],
+   "answer": "LEVIATHAN draws on Jonah and the whale. Its themes are the deep, confronting oneself, inherited history, survival and transformation.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "stone",
+   "topic": "Exodus Cycle mythology",
+   "title": "STONE",
+   "match": [
+    "stone",
+    "david",
+    "goliath"
+   ],
+   "answer": "STONE draws on David and Goliath. Its themes are truth, confronting limiting beliefs, courage, voice and liberation.",
+   "source": "Master Bible; Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "heritage",
+   "topic": "Heritage and historical context",
+   "title": "Cudjoe Lewis and Africatown",
+   "match": [
+    "cudjoe",
+    "cudjo",
+    "lewis",
+    "africatown",
+    "clotilda",
+    "heritage",
+    "ancestor",
+    "ancestry",
+    "lineage",
+    "descendant",
+    "descended",
+    "slave ship",
+    "family history"
+   ],
+   "answer": "Public history: Cudjo (Cudjoe) Lewis was carried to Alabama in 1860 aboard the Clotilda, the last known slave ship to bring captives to the United States, and after emancipation he helped found Africatown near Mobile. Wiselion's family history: the founder descends from him. That family connection has not been independently verified by genealogical records.",
+   "source": "Master Bible; public historical record",
+   "classification": "public",
+   "status": "family-history",
+   "updated": "2026-12-14",
+   "more": "Heritage is shared here as inheritance and remembrance, never as a claim that anyone is superior."
+  },
+  {
+   "id": "artist",
+   "topic": "Music and artist information",
+   "title": "The artist",
+   "match": [
+    "artist",
+    "musician",
+    "what kind of music",
+    "genre",
+    "style",
+    "instruments",
+    "produce",
+    "where is wiselion from",
+    "charlotte"
+   ],
+   "answer": "Wiselion is a masked, multi-instrumentalist, self-producing artist with Charlotte, North Carolina as home. The sound draws on hip-hop, alt-R&B, cinematic orchestral and industrial electronic music.",
+   "source": "Master Bible",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "music",
+   "topic": "Music and artist information",
+   "title": "Music",
+   "match": [
+    "music",
+    "song",
+    "songs",
+    "listen",
+    "album",
+    "track",
+    "stream",
+    "spotify",
+    "apple music",
+    "youtube",
+    "video",
+    "release"
+   ],
+   "answer": "The featured song is \"As It Is in Heaven, So Shall It Be on the Earth\". You can play it on this site, and there is a lyric video and short clips on YouTube. I can't confirm any streaming-service pages or release dates yet.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Play on site",
+     "go": "music"
+    },
+    {
+     "label": "YouTube",
+     "href": "https://youtube.com/@Wiselionlikeking"
+    }
+   ]
+  },
+  {
+   "id": "merch",
+   "topic": "Merchandise and commerce",
+   "title": "Coronation, Chapter One",
+   "match": [
+    "merch",
+    "merchandise",
+    "shop",
+    "store",
+    "buy",
+    "products",
+    "clothing",
+    "drop",
+    "collection",
+    "for sale",
+    "price",
+    "prices",
+    "how much is",
+    "how much are",
+    "what can i buy"
+   ],
+   "answer": "Coronation, Chapter One is on sale now, five pieces: The Regalia Hoodie $55, Like-King Tee $28, Vector Tee $28, The Crown Cap (a cuffed beanie) $30 and the Morning Counsel Mug $16. They're printed or embroidered to order. US delivery only; shipping is added at checkout.",
+   "source": "Website (live); Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Open the store",
+     "href": "https://wiselion.printful.me"
+    },
+    {
+     "label": "See the collection",
+     "go": "merch"
+    }
+   ]
+  },
+  {
+   "id": "hoodie",
+   "topic": "Merchandise and commerce",
+   "title": "The Regalia Hoodie",
+   "match": [
+    "hoodie",
+    "regalia"
+   ],
+   "answer": "The Regalia Hoodie is $55, black, sizes XS to 4XL, with a woodblock panel on the back. The face is 100% cotton (65% ring-spun cotton, 35% polyester). It runs small, so order one size up.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Buy",
+     "href": "https://wiselion.printful.me/product/the-regalia-hoodie"
+    }
+   ]
+  },
+  {
+   "id": "like-tee",
+   "topic": "Merchandise and commerce",
+   "title": "Like-King Tee",
+   "match": [
+    "like king tee",
+    "like-king tee"
+   ],
+   "answer": "The Like-King Tee is $28: a black Bella + Canvas 3001, 100% combed ring-spun cotton, sizes XS to 5XL. The face is gold and black with a flash of red. The fabric is slightly sheer.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Buy",
+     "href": "https://wiselion.printful.me/product/like-king-tee"
+    }
+   ]
+  },
+  {
+   "id": "vector-tee",
+   "topic": "Merchandise and commerce",
+   "title": "Vector Tee",
+   "match": [
+    "vector tee",
+    "vector"
+   ],
+   "answer": "The Vector Tee is $28: a black Bella + Canvas 3001, 100% combed ring-spun cotton, sizes XS to 5XL, with the face in flat gold. The fabric is slightly sheer.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Buy",
+     "href": "https://wiselion.printful.me/product/vector-tee"
+    }
+   ]
+  },
+  {
+   "id": "cap",
+   "topic": "Merchandise and commerce",
+   "title": "The Crown Cap",
+   "match": [
+    "cap",
+    "beanie",
+    "hat",
+    "crown cap"
+   ],
+   "answer": "The Crown Cap is $30. It's a black cuffed beanie with a gold embroidered lion and crown, one size.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Buy",
+     "href": "https://wiselion.printful.me/product/the-crown-cap"
+    }
+   ]
+  },
+  {
+   "id": "mug",
+   "topic": "Merchandise and commerce",
+   "title": "Morning Counsel Mug",
+   "match": [
+    "mug",
+    "cup",
+    "morning counsel"
+   ],
+   "answer": "The Morning Counsel Mug is $16: ceramic, 11 oz, dishwasher and microwave safe.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Buy",
+     "href": "https://wiselion.printful.me/product/morning-counsel-mug"
+    }
+   ]
+  },
+  {
+   "id": "tee",
+   "topic": "Merchandise and commerce",
+   "title": "Tees",
+   "match": [
+    "tee",
+    "tees",
+    "shirt",
+    "t shirt"
+   ],
+   "answer": "There are two tees at $28 each, both black, XS to 5XL: the Like-King Tee (full face) and the Vector Tee (flat gold lines). The fabric is slightly sheer.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Open the store",
+     "href": "https://wiselion.printful.me"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "topic": "Merchandise and commerce",
+   "title": "Sizes",
+   "match": [
+    "size",
+    "sizes",
+    "sizing",
+    "fit",
+    "runs small",
+    "size guide"
+   ],
+   "answer": "Hoodie: XS to 4XL, and it runs small, so go one size up. Tees: XS to 5XL. Beanie: one size. Mug: 11 oz. Each product page has a size guide.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Open the store",
+     "href": "https://wiselion.printful.me"
+    }
+   ]
+  },
+  {
+   "id": "shipping",
+   "topic": "Merchandise and commerce",
+   "title": "Shipping",
+   "match": [
+    "shipping",
+    "ship",
+    "delivery",
+    "deliver",
+    "how long",
+    "international",
+    "outside the us",
+    "canada",
+    "uk",
+    "when will it arrive",
+    "where is my order",
+    "order status",
+    "tracking"
+   ],
+   "answer": "The store delivers in the United States only. Making an order usually takes 2 to 5 business days, then shipping time is added. To follow an order, use the link in your confirmation email.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Store help form",
+     "href": "https://wiselion.printful.me/help-and-contact-us"
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "topic": "Merchandise and commerce",
+   "title": "Returns and damaged items",
+   "match": [
+    "return",
+    "returns",
+    "refund",
+    "exchange",
+    "damaged",
+    "defective",
+    "wrong item",
+    "broken",
+    "cancel my order",
+    "cancel",
+    "wrong size"
+   ],
+   "answer": "Items are made to order, so there are no returns or size or color exchanges. If something arrives damaged or defective, you can ask for a replacement or refund within 30 days of delivery, with photos. Report a wrong or missing item through the store's help form. An order can be cancelled only if production hasn't started.",
+   "source": "Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Store help form",
+     "href": "https://wiselion.printful.me/help-and-contact-us"
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "topic": "Membership and participation",
+   "title": "Voluntary support",
+   "match": [
+    "donate",
+    "donation",
+    "support financially",
+    "cash app",
+    "cashapp",
+    "contribute money",
+    "give money",
+    "tax deductible",
+    "charity",
+    "charitable",
+    "nonprofit"
+   ],
+   "answer": "You can make a voluntary, one-time contribution through Cash App at $wiselion75, shown on the Road to 2,000 page. It is not tax-deductible, not a charity gift, not a purchase and not a membership, and no reward is offered for it. I can't confirm any payment.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    }
+   ]
+  },
+  {
+   "id": "join",
+   "topic": "Membership and participation",
+   "title": "How to take part",
+   "match": [
+    "join",
+    "participate",
+    "get involved",
+    "how can i help",
+    "volunteer",
+    "sign up",
+    "be part",
+    "ambassador"
+   ],
+   "answer": "Today you can follow on Instagram, YouTube and TikTok, share the work, tell people about Road to 2,000, and email to ask to join the free CUB tier. Paid membership is not open yet.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    },
+    {
+     "label": "Join free by email",
+     "href": "mailto:wlikeking@gmail.com?subject=Join%20the%20Tribe%3A%20CUB%20(free)"
+    },
+    {
+     "label": "Instagram",
+     "href": "https://instagram.com/Wiselionlikeking"
+    }
+   ]
+  },
+  {
+   "id": "membership",
+   "topic": "Membership and participation",
+   "title": "Membership status",
+   "match": [
+    "membership",
+    "benefits",
+    "perks",
+    "subscribe",
+    "subscription",
+    "passport",
+    "kingdom passport",
+    "$5",
+    "5 dollars",
+    "tier",
+    "are benefits available",
+    "monthly",
+    "become a member",
+    "a member if"
+   ],
+   "answer": "Not yet. A $5 per month membership is planned, and checkout isn't open. Early ticket access, city stamps and rewards, and exclusive content are planned benefits, not available ones. Buying merchandise or sending support does not make you a member.",
+   "source": "Website (live); Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "planned",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "topic": "Public announcements and current status",
+   "title": "Shows and events",
+   "match": [
+    "tour",
+    "show",
+    "shows",
+    "concert",
+    "ticket",
+    "tickets",
+    "event",
+    "events",
+    "workshop",
+    "workshops",
+    "scholarship",
+    "scholarships",
+    "meetup",
+    "throne room",
+    "livestream"
+   ],
+   "answer": "No shows, events, workshops or scholarships are announced or open that I can confirm. Follow the socials for announcements, or email to ask about booking.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Email Wiselion",
+     "href": "mailto:wlikeking@gmail.com"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "topic": "Contact and visitor support",
+   "title": "Contact",
+   "match": [
+    "contact",
+    "email",
+    "reach",
+    "get in touch",
+    "talk to someone",
+    "message",
+    "booking",
+    "book",
+    "press",
+    "support team",
+    "help"
+   ],
+   "answer": "For Wiselion, booking or press, email wlikeking@gmail.com. For a store order, use the store's help form. Please don't send passwords or card details.",
+   "source": "Website (live); Printful store pages, checked 2026-12-14",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Email Wiselion",
+     "href": "mailto:wlikeking@gmail.com"
+    },
+    {
+     "label": "Store help form",
+     "href": "https://wiselion.printful.me/help-and-contact-us"
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "topic": "Frequently asked questions",
+   "title": "Social accounts",
+   "match": [
+    "instagram",
+    "tiktok",
+    "social",
+    "follow",
+    "handle",
+    "socials"
+   ],
+   "answer": "Find @Wiselionlikeking on Instagram, YouTube and TikTok.",
+   "source": "Website (live)",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Instagram",
+     "href": "https://instagram.com/Wiselionlikeking"
+    },
+    {
+     "label": "YouTube",
+     "href": "https://youtube.com/@Wiselionlikeking"
+    },
+    {
+     "label": "TikTok",
+     "href": "https://tiktok.com/@Wiselionlikeking"
+    }
+   ]
+  },
+  {
+   "id": "assistant",
+   "topic": "Frequently asked questions",
+   "title": "Who am I talking to?",
+   "match": [
+    "are you a bot",
+    "are you human",
+    "are you ai",
+    "who are you",
+    "are you real",
+    "are you wiselion",
+    "are you the founder",
+    "chatbot"
+   ],
+   "answer": "I'm the Wiselion website's AI assistant: an automated guide that answers from approved Wiselion material. I'm not a person and not the founder.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "greet",
+   "topic": "Frequently asked questions",
+   "title": "Greeting",
+   "match": [
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good evening",
+    "greetings",
+    "sup"
+   ],
+   "answer": "Well met. Ask me about the movement, the mission, the music or the collection.",
+   "source": "Owner brief, 2026-12-14",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "thanks",
+   "topic": "Frequently asked questions",
+   "title": "Thanks",
+   "match": [
+    "thank you",
+    "thanks",
+    "appreciate",
+    "bye",
+    "goodbye"
+   ],
+   "answer": "You're welcome. Wear your crown. 👑",
+   "source": "Master Bible",
+   "classification": "public",
+   "status": "owner-approved",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "money",
+   "topic": "Road to 2,000 campaign",
+   "title": "Where support goes",
+   "match": [
+    "where does the money go",
+    "where does my money go",
+    "what is the money for",
+    "what do you do with the money",
+    "use of funds"
+   ],
+   "answer": "Memberships and voluntary contributions are intended to help support the development and running of Wiselion's creative work. No specific allocation is promised, and supporting Wiselion gives no ownership, return or control.",
+   "source": "Website, Road to 2,000 page",
+   "classification": "public",
+   "status": "verified",
+   "updated": "2026-12-14",
+   "actions": [
+    {
+     "label": "Road to 2,000",
+     "href": "/road-to-2000"
+    }
+   ]
+  }
+ ]
+}

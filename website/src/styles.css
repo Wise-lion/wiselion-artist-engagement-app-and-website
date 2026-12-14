@@ -284,6 +284,8 @@ h3 { font-size: clamp(20px, 2.6vw, 26px); }
   background: var(--char-2);
 }
 .bard-sub { margin-left: auto; font-family: var(--display); font-size: 9px; letter-spacing: .22em; color: var(--gold); }
+.bard-voice { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 14px; line-height: 1; cursor: pointer; color: inherit; }
+.bard-voice[aria-pressed="true"] { border-color: var(--gold); }
 .bard-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .bard-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .bard-row { display: flex; }

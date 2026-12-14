@@ -1,7 +1,7 @@
 // Wiselion — Claude-native cyberpunk artist site (single-page, Manus-free).
 // Sections: Hero · Music · Tours · Merch · Mission · Join the Tribe.
 import { useEffect, useState } from 'react';
-import { FEATURED_SONG, STREAM_LINKS, TOURS, MERCH, IMPACT, TIERS, orderMailto, bookingMailto, joinFreeMailto, INSTAGRAM_URL, INSTAGRAM_HANDLE, TIKTOK_URL, TIKTOK_HANDLE } from './data';
+import { FEATURED_SONG, STREAM_LINKS, TOURS, MERCH, IMPACT, TIERS, orderMailto, bookingMailto, joinFreeMailto, INSTAGRAM_URL, INSTAGRAM_HANDLE, TIKTOK_URL, TIKTOK_HANDLE, YOUTUBE_URL, YOUTUBE_HANDLE } from './data';
 import { getLiveProducts, LiveProduct } from './liveData';
 import DropReel from './DropReel';
 import GodsEyeView from './globe/GodsEyeView';
@@ -432,6 +432,9 @@ export default function App() {
         <span style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
             INSTAGRAM @{INSTAGRAM_HANDLE.toUpperCase()}
+          </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer">
+            YOUTUBE @{YOUTUBE_HANDLE.toUpperCase()}
           </a>
           <a href={TIKTOK_URL} target="_blank" rel="noreferrer">
             TIKTOK @{TIKTOK_HANDLE.toUpperCase()}

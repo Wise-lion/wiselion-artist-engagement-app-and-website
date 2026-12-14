@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import WiselionLive from '../WiselionLive';
 import GodsEyeView from '../globe/GodsEyeView';
 import { useMembershipStats } from '../campaign/membershipStats';
-import { MERCH, FEATURED_SONG, INSTAGRAM_URL, TIKTOK_URL } from '../data';
+import { MERCH, FEATURED_SONG, INSTAGRAM_URL, TIKTOK_URL, YOUTUBE_URL } from '../data';
 import { getLiveVideos, type LiveMedia } from '../liveData';
 import {
   TRIBE_TARGET, MEMBERSHIP, CASH_APP, donationReady,
@@ -415,7 +415,8 @@ function Journal() {
           )}
           <p className="rt-fine">
             Follow along: <a href={INSTAGRAM_URL} rel="noopener">Instagram</a> ·{' '}
-            <a href={TIKTOK_URL} rel="noopener">TikTok</a>
+            <a href={TIKTOK_URL} rel="noopener">TikTok</a> ·{' '}
+            <a href={YOUTUBE_URL} rel="noopener">YouTube</a>
           </p>
         </div>
       </div>
